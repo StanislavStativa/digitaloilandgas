@@ -16,6 +16,7 @@ import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as CountUp from 'src/components/company-statistics/CountUp';
 import * as BlogListing from 'src/components/blog-list/BlogListing';
 import * as ArticleContentsNav from 'src/components/article/ArticleContentsNav';
+import * as AccordionList from 'src/components/accordion/AccordionList';
 
 export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['BYOCWrapper', BYOCClientWrapper],
@@ -31,6 +32,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['CountUp', { ...CountUp }],
   ['BlogListing', { ...BlogListing }],
   ['ArticleContentsNav', { ...ArticleContentsNav }],
+  ['AccordionList', { ...AccordionList }],
 ]);
 
 export default componentMap;

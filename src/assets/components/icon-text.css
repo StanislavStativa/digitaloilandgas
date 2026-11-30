@@ -1,0 +1,141 @@
+/* component icon-text (Icon Text + Icon Text List share these styles) */
+
+/* The component's own width picks the sizes (container queries), so it adapts inside column
+   splitters and resizing Pages panels without a window resize. No background and no text colour:
+   both come from the parent container, so the component works on light and dark sections. */
+.icon-text-component {
+  @apply @container/icon-text w-full min-w-0;
+}
+
+.icon-text {
+  --it-icon-size: 2.5rem;
+  --it-gap: 0.75rem;
+  --it-title-size: 1.75rem;
+  --it-description-gap: 1rem;
+
+  @apply min-w-0 text-inherit wrap-break-word;
+}
+
+.icon-text__icon {
+  @apply block size-(--it-icon-size) flex-none;
+
+  img {
+    @apply block h-full w-full max-w-none object-contain;
+  }
+}
+
+.icon-text__title {
+  @apply m-0 min-w-0 font-poppins font-bold text-inherit;
+}
+
+.icon-text__description {
+  @apply font-lato text-base leading-[1.6] text-inherit;
+}
+
+/* No paragraph margins. Scoped under .icon-text so it beats `.rich-text p` (rich-text.css loads later)
+   and the global `p { margin: 5px 0 }` from base.css. */
+.icon-text .icon-text__description p {
+  @apply my-0;
+}
+
+/* ================= Default: [icon  Large title], description below the row ================= */
+
+.icon-text--default {
+  .icon-text__heading {
+    @apply flex items-center gap-(--it-gap);
+  }
+
+  .icon-text__title {
+    @apply text-(length:--it-title-size) leading-tight;
+  }
+
+  .icon-text__description {
+    @apply mt-(--it-description-gap);
+  }
+}
+
+@container icon-text (min-width: 32rem) {
+  .icon-text--default {
+    --it-icon-size: 3rem;
+    --it-gap: 0.75rem;
+    --it-title-size: 2.25rem;
+    --it-description-gap: 1.25rem;
+  }
+}
+
+/* ================= Feature: icon left, title + description stacked right ================= */
+
+.icon-text--feature {
+  --it-icon-size: 2.25rem;
+  --it-gap: 1rem;
+
+  @apply flex items-center gap-(--it-gap);
+
+  .icon-text__content {
+    @apply min-w-0 flex-1;
+  }
+
+  .icon-text__title {
+    @apply text-lg leading-snug;
+  }
+
+  /* Slightly muted, still derived from the inherited colour */
+  .icon-text__description {
+    @apply mt-1 text-[18px] text-[color-mix(in_srgb,currentColor_82%,transparent)];
+  }
+
+  /* On a white-text (dark) section the design uses a fixed light grey */
+  .text-text-white & .icon-text__description {
+    @apply text-[rgb(199,193,193)];
+  }
+}
+
+@container icon-text (min-width: 28rem) {
+  .icon-text--feature {
+    --it-icon-size: 3rem;
+    --it-gap: 1.5rem;
+  }
+}
+
+/* ================= Icon Text List: vertical stack, the list only owns the spacing ================= */
+
+.icon-text-list {
+  @apply m-0 grid list-none grid-cols-[minmax(0,1fr)] p-0;
+
+  > li {
+    @apply m-0 p-0;
+  }
+}
+
+.icon-text-list--default {
+  @apply gap-10;
+}
+
+.icon-text-list--feature {
+  @apply gap-5;
+}
+
+/* Columns: SXA style folder "Icon Text List columns" puts the class on the rendering wrapper.
+   "1 column" (icon-text-list-cols-1) is the default layout and needs no rule.
+   "2 columns": two equal columns above 768px, one column at 768px and below.
+   "3 columns": three equal columns above 1024px, one column at 1024px and below
+   (three columns are too narrow on tablets) with a 20px gap between the stacked items. */
+.icon-text-list-cols-2 .icon-text-list {
+  @apply min-[769px]:grid-cols-2 min-[769px]:gap-x-8;
+}
+
+.icon-text-list-cols-3 .icon-text-list {
+  @apply max-[1024px]:gap-y-5 min-[1025px]:grid-cols-3 min-[1025px]:gap-x-8;
+}
+
+/* Style "Large Title" (Feature variant): larger regular-weight title in the main grey,
+   e.g. a row of benefits in 3 columns. 18px up to 1024px (mobile and tablet), 24px above. */
+.icon-text-large-title .icon-text--feature {
+  .icon-text__title {
+    @apply text-lg leading-[1.25] font-normal min-[1025px]:text-2xl;
+  }
+
+  &:not(.text-text-white *) .icon-text__title {
+    @apply text-main-color;
+  }
+}

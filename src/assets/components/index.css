@@ -6,6 +6,9 @@
 @import './image-marquee.css';
 @import './image-slider.css';
 @import './content-list.css';
+@import './blog-list.css';
+@import './article.css';
+@import './faq.css';
 @import './icon-text.css';
 @import './accordion.css';
 @import './person-list.css';
@@ -19,3 +22,6 @@
 @import './link-list.css';
 @import './title.css';
 @import './link.css';
+/* After rich-text.css: the article typography refines the generic Rich Text rules */
+@import './article.css';
+@import './faq.css';

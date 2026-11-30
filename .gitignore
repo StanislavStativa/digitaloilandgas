@@ -28,3 +28,8 @@
 !.sitecore/component-map.client.ts
 /coverage
 /.jest-cache
+
+# blog migration script: downloaded pages, generated data, per-environment credentials
+/scripts/blog-migration/data/
+/scripts/blog-migration/.env.*
+!/scripts/blog-migration/.env.example

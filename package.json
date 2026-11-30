@@ -27,6 +27,7 @@
     "@sitecore-content-sdk/personalize": "^2.1.0",
     "next": "^16.4.6",
     "next-intl": "^4.9.1",
+    "parse5": "^7.3.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "rsc-env": "0.0.2",
@@ -53,6 +54,7 @@
     "npm-run-all2": "^8.0.4",
     "prettier": "^3.9.10",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "~5.8.3"
   },
   "overrides": {
@@ -94,6 +96,7 @@
     "test:unit:watch": "jest --watch --testPathIgnorePatterns=geo",
     "test:coverage:unit": "jest --coverage --testPathIgnorePatterns=geo",
     "test:geo:watch": "jest --watch --testPathPatterns=geo --coverage=false",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "blog-migration": "tsx scripts/blog-migration/run.ts"
   }
 }

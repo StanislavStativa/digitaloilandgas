@@ -32,6 +32,8 @@ import * as IconTextItem from 'src/components/icon-text/IconTextItem';
 import * as IconText from 'src/components/icon-text/IconText';
 import * as FooterNavigation from 'src/components/footer/FooterNavigation';
 import * as Footer from 'src/components/footer/Footer';
+import * as FaqAccordion from 'src/components/faq/FaqAccordion';
+import * as Faq from 'src/components/faq/Faq';
 import * as InteractiveContentSwitcher from 'src/components/content-list/InteractiveContentSwitcher';
 import * as ImageListItem from 'src/components/content-list/ImageListItem';
 import * as ContentList from 'src/components/content-list/ContentList';
@@ -42,6 +44,15 @@ import * as Container from 'src/components/container/Container';
 import * as CountUp from 'src/components/company-statistics/CountUp';
 import * as CompanyStatistics from 'src/components/company-statistics/CompanyStatistics';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
+import * as BlogSearch from 'src/components/blog-list/BlogSearch';
+import * as BlogListing from 'src/components/blog-list/BlogListing';
+import * as BlogList from 'src/components/blog-list/BlogList';
+import * as BlogCard from 'src/components/blog-list/BlogCard';
+import * as ArticleMeta from 'src/components/article/ArticleMeta';
+import * as ArticleHeroImage from 'src/components/article/ArticleHeroImage';
+import * as ArticleContentsNav from 'src/components/article/ArticleContentsNav';
+import * as ArticleContents from 'src/components/article/ArticleContents';
+import * as ArticleBody from 'src/components/article/ArticleBody';
 import * as AccordionList from 'src/components/accordion/AccordionList';
 import * as AccordionItem from 'src/components/accordion/AccordionItem';
 import * as Accordion from 'src/components/accordion/Accordion';
@@ -76,6 +87,8 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['IconText', { ...IconText }],
   ['FooterNavigation', { ...FooterNavigation, componentType: 'client' }],
   ['Footer', { ...Footer }],
+  ['FaqAccordion', { ...FaqAccordion, componentType: 'client' }],
+  ['Faq', { ...Faq }],
   ['InteractiveContentSwitcher', { ...InteractiveContentSwitcher, componentType: 'client' }],
   ['ImageListItem', { ...ImageListItem }],
   ['ContentList', { ...ContentList }],
@@ -86,6 +99,15 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['CountUp', { ...CountUp, componentType: 'client' }],
   ['CompanyStatistics', { ...CompanyStatistics }],
   ['ColumnSplitter', { ...ColumnSplitter }],
+  ['BlogSearch', { ...BlogSearch }],
+  ['BlogListing', { ...BlogListing, componentType: 'client' }],
+  ['BlogList', { ...BlogList }],
+  ['BlogCard', { ...BlogCard }],
+  ['ArticleMeta', { ...ArticleMeta }],
+  ['ArticleHeroImage', { ...ArticleHeroImage }],
+  ['ArticleContentsNav', { ...ArticleContentsNav, componentType: 'client' }],
+  ['ArticleContents', { ...ArticleContents }],
+  ['ArticleBody', { ...ArticleBody }],
   ['AccordionList', { ...AccordionList, componentType: 'client' }],
   ['AccordionItem', { ...AccordionItem }],
   ['Accordion', { ...Accordion }],

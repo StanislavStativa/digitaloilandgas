@@ -1,0 +1,190 @@
+/* components article-* (blog post page), sizes and colors as on the old site */
+
+.article-hero-image,
+.article-meta,
+.article-body,
+.article-contents {
+  --article-color: #2f2828;
+  --article-muted: #756b6b;
+  --article-meta: #9c9292;
+  --article-border: #c7c1c1;
+  --article-accent: #ff2b1e;
+}
+
+/* ================= Hero image ================= */
+
+.article-hero-image img {
+  @apply block h-60 w-full max-w-none rounded-lg object-cover md:h-80;
+}
+
+/* ================= Title + meta line ================= */
+
+/* Global h1 sizes (32 → 40 → 60px) */
+.article-meta__title {
+  @apply mt-6 mb-0 font-semibold text-(--article-color);
+}
+
+.article-meta__line {
+  @apply mt-6 mb-0 text-[10px] tracking-widest text-(--article-meta) uppercase;
+}
+
+/* ================= Article body (Rich Texts in the article placeholder) ================= */
+
+/* Contents links land below the 80px fixed header */
+.article-body__content :is(h1, h2, h3, h4)[id],
+.article-body__content .faq-component[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* Rich Texts only (other article components, like the FAQ, style themselves).
+   Two classes, so these win over the generic rich-text.css rules. */
+.article-body__content .rich-text {
+  /* Undo the generic Rich Text size and side padding inside the article column */
+  @apply p-0 text-base leading-6 text-(--article-muted) md:text-[1.063rem] md:leading-[1.625rem] desktop:text-lg desktop:leading-[1.688rem];
+
+  :is(h1, h2, h3, h4) {
+    @apply font-semibold text-(--article-muted);
+  }
+
+  h1 {
+    @apply mt-10 mb-4;
+  }
+
+  /* 18 → 20 → 32px, as on the old site */
+  h2 {
+    @apply mt-8 mb-4 text-lg leading-[1.375rem] md:text-xl md:leading-6 desktop:text-[2rem] desktop:leading-[2.25rem];
+  }
+
+  /* Kept below h2 at every width (18 → 20 → 24px) */
+  h3 {
+    @apply mt-6 mb-3 text-lg leading-[1.375rem] md:text-xl md:leading-6 desktop:text-2xl desktop:leading-[1.813rem];
+  }
+
+  h4 {
+    @apply mt-6 mb-2 text-base leading-6 md:text-[1.063rem] desktop:text-lg;
+  }
+
+  p {
+    @apply mt-4 mb-0;
+  }
+
+  a {
+    @apply font-semibold text-(--article-color) underline underline-offset-2 hover:text-(--article-accent);
+  }
+
+  strong,
+  b {
+    @apply font-bold;
+  }
+
+  ul,
+  ol {
+    @apply my-4 ml-4 pl-4;
+
+    li {
+      @apply mt-2 text-(--article-color);
+    }
+  }
+
+  ul {
+    @apply list-disc;
+  }
+
+  ol {
+    @apply list-decimal;
+  }
+
+  hr {
+    @apply my-8 border-0 border-t border-(--article-border);
+  }
+
+  img {
+    @apply my-6 h-auto w-full rounded-lg;
+  }
+
+  table {
+    @apply my-6 w-full border-collapse text-left;
+  }
+
+  :is(th, td) {
+    @apply border border-(--article-border) px-3 py-2;
+  }
+}
+
+/* ================= Contents ================= */
+
+.article-contents__toggle {
+  @apply flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg border border-(--article-border) bg-transparent px-4 py-3;
+  @apply text-xs font-bold tracking-widest text-(--article-color) uppercase;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--article-accent);
+}
+
+.article-contents__chevron {
+  @apply flex-none transition-transform motion-reduce:transition-none;
+}
+
+.article-contents__nav.is-open .article-contents__chevron {
+  @apply rotate-180;
+}
+
+.article-contents__title {
+  @apply mt-0 mb-3 hidden text-[10px] font-bold tracking-widest text-(--article-color) uppercase;
+}
+
+/* Below lg: one collapsible block */
+.article-contents__panel {
+  @apply hidden pt-4;
+}
+
+.article-contents__nav.is-open .article-contents__panel {
+  @apply block;
+}
+
+.article-contents__list,
+.article-contents__sublist {
+  @apply m-0 list-none p-0;
+}
+
+.article-contents__sublist {
+  @apply pl-3;
+}
+
+.article-contents__list li,
+.article-contents__sublist li {
+  @apply mt-2 p-0;
+}
+
+.article-contents__link {
+  @apply block text-[13px] leading-snug text-(--article-muted) no-underline transition-colors;
+  @apply hover:text-(--article-color) hover:no-underline;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--article-accent);
+
+  &[aria-current] {
+    @apply font-semibold text-(--article-color);
+  }
+}
+
+/* From lg (sidebar): always open, a small title instead of the toggle, sticky below the header */
+@media (min-width: 1024px) {
+  .article-contents {
+    @apply sticky top-24 self-start;
+  }
+
+  /* Sticky needs room: let the sidebar column's row fill the column's height */
+  .row:has(> .article-contents) {
+    @apply h-full content-start;
+  }
+
+  .article-contents__toggle {
+    @apply hidden;
+  }
+
+  .article-contents__title,
+  .article-contents__panel {
+    @apply block;
+  }
+
+  .article-contents__panel {
+    @apply pt-0;
+  }
+}

@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import { Default as RichText } from '../../../components/rich-text/RichText';
+import { mockPage } from '../../mocks/mockPage';
 import {
   mockRichTextProps,
   mockRichTextPropsSimple,
@@ -81,5 +82,38 @@ describe('RichText Component Error Handling should', () => {
   it('render without styles parameter', () => {
     render(<RichText {...{ ...mockRichTextProps, params: { RenderingIdentifier: 'test-id' } as typeof mockRichTextProps.params }} />);
     expect(screen.getByText('bold')).toBeInTheDocument();
+  });
+});
+
+describe('RichText in an article placeholder', () => {
+  const html = '<h2>Costs</h2><p>Text</p><h3 class="x">Details</h3>';
+  const articleProps = (isEditing: boolean, placeholder = 'article-{*}') => {
+    const rendering = { componentName: 'RichText', dataSource: '', uid: 'article-rt', fields: { Text: { value: html } } };
+    return {
+      ...mockRichTextProps,
+      rendering,
+      fields: { Text: { value: html } },
+      page: {
+        ...mockPage,
+        mode: { ...mockPage.mode, isEditing },
+        layout: { sitecore: { route: { name: 'post', placeholders: { [placeholder]: [rendering] } } } },
+      } as unknown as typeof mockPage,
+    };
+  };
+
+  it('adds the Contents ids to its headings on the live site', () => {
+    render(<RichText {...articleProps(false)} />);
+    expect(screen.getByRole('heading', { name: 'Costs' })).toHaveAttribute('id', 'costs');
+    expect(screen.getByRole('heading', { name: 'Details' })).toHaveAttribute('id', 'details');
+    expect(screen.getByRole('heading', { name: 'Details' })).toHaveClass('x');
+  });
+
+  it('keeps the original HTML in Pages and outside article placeholders', () => {
+    const { unmount } = render(<RichText {...articleProps(true)} />);
+    expect(screen.getByRole('heading', { name: 'Costs' })).not.toHaveAttribute('id');
+    unmount();
+
+    render(<RichText {...articleProps(false, 'container-{*}')} />);
+    expect(screen.getByRole('heading', { name: 'Costs' })).not.toHaveAttribute('id');
   });
 });

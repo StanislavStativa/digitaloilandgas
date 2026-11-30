@@ -1,13 +1,14 @@
 import NextLink from 'next/link';
 import { AppPlaceholder } from '@sitecore-content-sdk/nextjs';
 import componentMap from '.sitecore/component-map';
+import { ARTICLE_FIELDS, multilistIds } from 'components/article/article.utils';
 import { getDictionaryLabels } from 'lib/dictionary';
-import { cn, readCheckbox } from 'lib/utils';
+import { cn, normalizeId, readCheckbox } from 'lib/utils';
 import { BlogCard } from './BlogCard';
 import { BlogListing } from './BlogListing';
 import { BlogCardLabels, BlogIndex, BlogListProps, BlogListingLabels } from './blog-list.props';
 import { getBlogIndex, getBlogIndexUrl } from './blog-list.queries';
-import { filterPosts, getCategories, latest, paginate } from './blog-list.utils';
+import { filterPosts, getCategories, getRelatedPosts, latest, paginate } from './blog-list.utils';
 
 /** Dictionary keys (no dots, see lib/dictionary) and their defaults */
 const LABEL_DEFAULTS = {
@@ -30,6 +31,9 @@ const LISTING_LABEL_DEFAULTS = {
 
 /** Cards per listing page when the Count parameter is empty */
 const LISTING_PAGE_SIZE = 9;
+
+/** Related cards when the Count parameter is empty */
+const RELATED_COUNT = 3;
 
 const toCount = (value: string | undefined): number | undefined => {
   const count = Number.parseInt(value ?? '', 10);
@@ -191,6 +195,62 @@ export const Listing = async ({ params, rendering, page }: BlogListProps) => {
             />
           </div>
         </BlogListing>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Related variant: cards below a blog post. The current post's Related Posts (in authored order) first;
+ * if fewer than Count (default 3), the latest posts sharing one of its categories fill the rest.
+ * The current post never shows. Datasource: the blog root page, as for the other variants.
+ * The section heading is a separate Title component, as for Default.
+ */
+export const Related = async ({ params, rendering, page }: BlogListProps) => {
+  const { styles, RenderingIdentifier: id } = params;
+  const [{ isEditing, root, locale, index }, labels] = await Promise.all([
+    loadIndex({ params, rendering, page }),
+    getDictionaryLabels(page?.siteName, LABEL_DEFAULTS),
+  ]);
+
+  const route = page?.layout?.sitecore?.route;
+  const routeFields = route?.fields as Record<string, unknown> | undefined;
+  const posts = getRelatedPosts(index.posts, {
+    currentId: normalizeId(route?.itemId),
+    relatedIds: multilistIds(routeFields?.[ARTICLE_FIELDS.relatedPosts]),
+    categoryIds: multilistIds(routeFields?.[ARTICLE_FIELDS.categories]),
+    count: toCount(params.Count) ?? RELATED_COUNT,
+  });
+
+  if (!posts.length && !isEditing) return null;
+
+  const cardLabels: BlogCardLabels = { readingTime: labels.BlogReadingTime };
+
+  return (
+    <div
+      id={typeof id === 'string' ? id : undefined}
+      className={cn('component blog-list-component blog-list-component--related', isEditing && 'is-editing', styles)}
+    >
+      <div className="component-content">
+        {isEditing && (
+          <span className="is-empty-hint">
+            {!root
+              ? 'Blog List: select the blog page as the datasource'
+              : posts.length
+                ? "Related posts: the post's Related Posts field first, then the latest posts sharing a category. Count is in the rendering parameters"
+                : "Related posts: none yet. Fill the post's Related Posts field or give it a category that other posts share"}
+          </span>
+        )}
+
+        {posts.length > 0 && (
+          <ul className="blog-list" role="list">
+            {posts.map((post) => (
+              <li key={post.id} className="blog-list__item">
+                <BlogCard post={post} locale={locale} labels={cardLabels} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

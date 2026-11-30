@@ -5,7 +5,7 @@ import SitecoreStyles from 'components/content-sdk/SitecoreStyles';
 import { DesignLibraryApp } from '@sitecore-content-sdk/nextjs';
 import { AppPlaceholder } from '@sitecore-content-sdk/nextjs';
 import componentMap from '.sitecore/component-map';
-import { generateWebSiteSchema, generateOrganizationSchema } from 'src/lib/structured-data/schema';
+import { generateWebSiteSchema, generateOrganizationSchema, ORGANIZATION_NAME } from 'src/lib/structured-data/schema';
 import StructuredData from 'src/components/structured-data/StructuredData';
 import type { JsonLdValue } from 'src/lib/structured-data/jsonld';
 import { getBaseUrl } from 'src/lib/utils';
@@ -36,12 +36,12 @@ const Layout = ({ page, baseUrl: baseUrlProp }: LayoutProps): JSX.Element => {
   // Use request-derived baseUrl when provided so JSON-LD URLs match actual port/host
   const baseUrl = baseUrlProp ?? getBaseUrl();
   const websiteSchema = generateWebSiteSchema(
-    'Digital Oil & Gas Solutions',
+    ORGANIZATION_NAME,
     baseUrl,
     'Discover innovative digital solutions that optimize oil & gas operations and drive industry transformation. Partner with us for smarter, sustainable solutions.',
   );
   const organizationSchema = generateOrganizationSchema(
-    'Digital Oil & Gas Solutions',
+    ORGANIZATION_NAME,
     baseUrl,
     undefined,
     'Discover innovative digital solutions that optimize oil & gas operations and drive industry transformation. Partner with us for smarter, sustainable solutions.',

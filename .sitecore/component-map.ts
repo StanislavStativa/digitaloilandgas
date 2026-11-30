@@ -27,6 +27,8 @@ import * as ImageMarquee from 'src/components/image-marquee/ImageMarquee';
 import * as Image from 'src/components/image/Image';
 import * as FooterNavigation from 'src/components/footer/FooterNavigation';
 import * as Footer from 'src/components/footer/Footer';
+import * as FaqAccordion from 'src/components/faq/FaqAccordion';
+import * as Faq from 'src/components/faq/Faq';
 import * as InteractiveContentSwitcher from 'src/components/content-list/InteractiveContentSwitcher';
 import * as ContentList from 'src/components/content-list/ContentList';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
@@ -34,9 +36,15 @@ import * as Container from 'src/components/container/Container';
 import * as CountUp from 'src/components/company-statistics/CountUp';
 import * as CompanyStatistics from 'src/components/company-statistics/CompanyStatistics';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
+import * as BlogSearch from 'src/components/blog-list/BlogSearch';
 import * as BlogListing from 'src/components/blog-list/BlogListing';
 import * as BlogList from 'src/components/blog-list/BlogList';
 import * as BlogCard from 'src/components/blog-list/BlogCard';
+import * as ArticleMeta from 'src/components/article/ArticleMeta';
+import * as ArticleHeroImage from 'src/components/article/ArticleHeroImage';
+import * as ArticleContentsNav from 'src/components/article/ArticleContentsNav';
+import * as ArticleContents from 'src/components/article/ArticleContents';
+import * as ArticleBody from 'src/components/article/ArticleBody';
 
 export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['BYOCWrapper', BYOCServerWrapper],
@@ -63,6 +71,8 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['Image', { ...Image }],
   ['FooterNavigation', { ...FooterNavigation, componentType: 'client' }],
   ['Footer', { ...Footer }],
+  ['FaqAccordion', { ...FaqAccordion, componentType: 'client' }],
+  ['Faq', { ...Faq }],
   ['InteractiveContentSwitcher', { ...InteractiveContentSwitcher, componentType: 'client' }],
   ['ContentList', { ...ContentList }],
   ['ContentBlock', { ...ContentBlock, componentType: 'client' }],
@@ -70,9 +80,15 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['CountUp', { ...CountUp, componentType: 'client' }],
   ['CompanyStatistics', { ...CompanyStatistics }],
   ['ColumnSplitter', { ...ColumnSplitter }],
+  ['BlogSearch', { ...BlogSearch }],
   ['BlogListing', { ...BlogListing, componentType: 'client' }],
   ['BlogList', { ...BlogList }],
   ['BlogCard', { ...BlogCard }],
+  ['ArticleMeta', { ...ArticleMeta }],
+  ['ArticleHeroImage', { ...ArticleHeroImage }],
+  ['ArticleContentsNav', { ...ArticleContentsNav, componentType: 'client' }],
+  ['ArticleContents', { ...ArticleContents }],
+  ['ArticleBody', { ...ArticleBody }],
 ]);
 
 export default componentMap;

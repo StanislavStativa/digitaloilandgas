@@ -4,6 +4,7 @@ import {
   formatPostDate,
   formatReadingTime,
   getCategories,
+  getRelatedPosts,
   latest,
   pageNumbers,
   paginate,
@@ -186,5 +187,44 @@ describe('pageNumbers', () => {
     expect(pageNumbers(5, 12)).toEqual([1, null, 4, 5, 6, null, 12]);
     expect(pageNumbers(9, 12)).toEqual([1, null, 8, 9, 10, 11, 12]);
     expect(pageNumbers(12, 12)).toEqual([1, null, 8, 9, 10, 11, 12]);
+  });
+});
+
+describe('getRelatedPosts', () => {
+  const business = [{ id: 'bbbb0002', slug: 'business', title: 'Business' }];
+  const human = [{ id: 'cccc0003', slug: 'human-capital', title: 'Human Capital' }];
+  // Newest first, as the index returns them
+  const posts = [
+    makePost(1, { categories: business }),
+    makePost(2, { categories: human }),
+    makePost(3, { categories: business }),
+    makePost(4, { categories: business }),
+    makePost(5, { categories: human }),
+  ];
+  const ids = (result: ReturnType<typeof getRelatedPosts>) => result.map((post) => post.id);
+
+  it('puts the hand-picked posts first, in authored order and any ID format', () => {
+    expect(ids(getRelatedPosts(posts, { currentId: 'post1', relatedIds: ['{POST5}', 'post2'], count: 3 }))).toEqual([
+      'post5',
+      'post2',
+    ]);
+  });
+
+  it('fills up with the latest posts sharing a category, never the current post or duplicates', () => {
+    expect(
+      ids(getRelatedPosts(posts, { currentId: 'post1', relatedIds: ['post4'], categoryIds: ['{BBBB-0002}'], count: 3 })),
+    ).toEqual(['post4', 'post3']);
+    expect(ids(getRelatedPosts(posts, { currentId: 'post9', categoryIds: ['cccc0003', 'bbbb0002'], count: 3 }))).toEqual([
+      'post1',
+      'post2',
+      'post3',
+    ]);
+  });
+
+  it('skips picked posts that are not in the index or are the current post, and caps at count', () => {
+    expect(ids(getRelatedPosts(posts, { currentId: 'post2', relatedIds: ['gone', 'post2', 'post1', 'post3'], count: 1 }))).toEqual([
+      'post1',
+    ]);
+    expect(getRelatedPosts(posts, { currentId: 'post1', count: 3 })).toEqual([]);
   });
 });

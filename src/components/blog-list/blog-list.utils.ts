@@ -88,6 +88,44 @@ export const filterPosts = (posts: BlogPostTeaser[], { categoryIds, query }: Blo
   });
 };
 
+export interface RelatedPostsOptions {
+  /** The current post (any ID format); never related to itself */
+  currentId: string;
+  /** The current post's Related Posts multilist, in authored order (any ID format) */
+  relatedIds?: string[];
+  /** The current post's categories (any ID format), for the fallback */
+  categoryIds?: string[];
+  count: number;
+}
+
+/**
+ * Related posts of a post: the hand-picked Related Posts first (in authored order, skipping ones not in
+ * the index, e.g. unpublished), then, if fewer than `count`, the latest posts sharing a category.
+ * `posts` must be sorted newest first (as `getBlogIndex` returns them).
+ */
+export const getRelatedPosts = (
+  posts: BlogPostTeaser[],
+  { currentId, relatedIds = [], categoryIds = [], count }: RelatedPostsOptions,
+): BlogPostTeaser[] => {
+  const current = normalizeId(currentId);
+  const byId = new Map(posts.map((post) => [post.id, post]));
+  const chosen = new Map<string, BlogPostTeaser>();
+
+  for (const id of relatedIds.map(normalizeId)) {
+    const post = byId.get(id);
+    if (post && id !== current) chosen.set(id, post);
+  }
+
+  if (chosen.size < count && categoryIds.length) {
+    for (const post of filterPosts(posts, { categoryIds })) {
+      if (chosen.size >= count) break;
+      if (post.id !== current && !chosen.has(post.id)) chosen.set(post.id, post);
+    }
+  }
+
+  return [...chosen.values()].slice(0, count);
+};
+
 export interface BlogPage {
   items: BlogPostTeaser[];
   /** 1-based, clamped to [1, pageCount] */

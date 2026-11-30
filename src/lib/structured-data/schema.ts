@@ -1,5 +1,8 @@
 import type { JsonLdValue } from 'src/lib/structured-data/jsonld';
 
+/** Publisher name in structured data (WebSite, Organization, BlogPosting) */
+export const ORGANIZATION_NAME = 'Digital Oil & Gas Solutions';
+
 export interface WebSiteSchema {
   '@context': 'https://schema.org';
   '@type': 'WebSite';
@@ -159,6 +162,59 @@ export function buildArticleJsonLd(input: {
     headline: input.headline,
     articleBody,
     inLanguage: input.inLanguage,
+  };
+}
+
+export type BlogPostingJsonLd = {
+  '@context': 'https://schema.org';
+  '@type': 'BlogPosting';
+  [key: string]: JsonLdValue;
+};
+
+/**
+ * BlogPosting for a blog post page, with the fields the old site published. Empty values are left
+ * out. `author` is a Person when the post has an Author, otherwise the publisher organization.
+ * No articleBody (the text is already on the page); `wordCount` instead.
+ */
+export function buildBlogPostingJsonLd(input: {
+  url?: string;
+  headline?: string;
+  description?: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+  authorName?: string;
+  publisher: { name: string; url?: string };
+  keywords?: string[];
+  wordCount?: number;
+  inLanguage?: string;
+}): BlogPostingJsonLd {
+  const publisher: JsonLdValue = {
+    '@type': 'Organization',
+    name: input.publisher.name,
+    ...(input.publisher.url && { url: input.publisher.url }),
+  };
+  const fields: Record<string, JsonLdValue | undefined> = {
+    mainEntityOfPage: input.url ? { '@type': 'WebPage', '@id': input.url } : undefined,
+    url: input.url,
+    headline: input.headline,
+    description: input.description,
+    image: input.image,
+    datePublished: input.datePublished,
+    dateModified: input.dateModified ?? input.datePublished,
+    author: input.authorName ? { '@type': 'Person', name: input.authorName } : publisher,
+    publisher,
+    keywords: input.keywords?.length ? input.keywords : undefined,
+    wordCount: input.wordCount || undefined,
+    inLanguage: input.inLanguage,
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    ...(Object.fromEntries(
+      Object.entries(fields).filter(([, value]) => value !== undefined && value !== ''),
+    ) as Record<string, JsonLdValue>),
   };
 }
 

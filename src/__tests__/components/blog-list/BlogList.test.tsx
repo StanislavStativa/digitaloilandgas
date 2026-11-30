@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { render, screen, within } from '@testing-library/react';
-import { Default as BlogList, Listing } from 'components/blog-list/BlogList';
+import { Default as BlogList, Listing, Related } from 'components/blog-list/BlogList';
 import { BlogListParams, BlogListProps } from 'components/blog-list/blog-list.props';
 import { getBlogIndex, getBlogIndexUrl } from 'components/blog-list/blog-list.queries';
 import { getDictionaryLabels } from 'lib/dictionary';
@@ -188,5 +188,44 @@ describe('BlogList (Listing variant)', () => {
     await renderListing(listingProps());
     expect(screen.getByText('No posts match your search.')).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Pagination' })).not.toBeInTheDocument();
+  });
+});
+
+describe('BlogList (Related variant)', () => {
+  const business = [{ id: 'bbbb0002', slug: 'business', title: 'Business' }];
+  const posts = [1, 2, 3, 4, 5].map((n) => makePost(n, { categories: n % 2 ? business : [] }));
+
+  beforeEach(() => index.mockResolvedValue({ rootUrl: '/blog', posts }));
+
+  const relatedProps = (routeFields: Record<string, unknown>, options: Parameters<typeof makeProps>[0] = {}) => {
+    const props = makeProps({ ...options, params: { Count: '', ...options.params } });
+    (props.page as unknown as { layout: unknown }).layout = {
+      sitecore: { route: { itemId: '{POST1}', fields: { 'Related Posts': [], Categories: [], ...routeFields } } },
+    };
+    return props;
+  };
+  const renderRelated = async (props: BlogListProps) => render((await Related(props)) ?? <></>);
+  const titles = () => screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
+
+  it('shows the Related Posts first, then posts sharing a category, never the current post (3 by default)', async () => {
+    const { container } = await renderRelated(relatedProps({ 'Related Posts': [{ id: '{POST4}' }], Categories: [{ id: '{BBBB-0002}' }] }));
+
+    expect(titles()).toEqual(['Post 4', 'Post 3', 'Post 5']);
+    expect(container.firstChild).toHaveClass('blog-list-component--related');
+    expect(index).toHaveBeenCalledWith({ site: 'site', language: 'en', root: ROOT, cached: true });
+  });
+
+  it('uses Count', async () => {
+    await renderRelated(relatedProps({ Categories: [{ id: '{BBBB-0002}' }] }, { params: { Count: '1' } }));
+    expect(titles()).toEqual(['Post 3']);
+  });
+
+  it('renders nothing on the live site without related posts, and a hint in Pages', async () => {
+    const { container, unmount } = await renderRelated(relatedProps({}));
+    expect(container).toBeEmptyDOMElement();
+    unmount();
+
+    await renderRelated(relatedProps({}, { isEditing: true }));
+    expect(screen.getByText(/Related posts: none yet/)).toBeInTheDocument();
   });
 });

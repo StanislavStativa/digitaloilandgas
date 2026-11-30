@@ -1,0 +1,65 @@
+/* component faq, as on the old site */
+
+.faq-component {
+  --faq-color: #2f2828;
+  --faq-muted: #756b6b;
+  --faq-line: #ffa39d;
+  --faq-accent: #ff2b1e;
+
+  @apply mt-12;
+}
+
+.faq__heading {
+  @apply mt-0 mb-4 text-lg leading-[1.375rem] font-semibold text-(--faq-muted);
+  @apply md:text-xl md:leading-6 desktop:text-[2rem] desktop:leading-[2.25rem];
+}
+
+.faq__items {
+  @apply w-full border-t border-(--faq-line);
+}
+
+.faq__item {
+  @apply border-b border-(--faq-line);
+}
+
+.faq__question {
+  @apply m-0 text-base leading-6 font-semibold md:text-[1.063rem] md:leading-[1.625rem] desktop:text-lg desktop:leading-[1.688rem];
+}
+
+.faq__toggle {
+  @apply flex w-full cursor-pointer items-start justify-between gap-4 border-0 bg-transparent py-5 text-left;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--faq-accent);
+}
+
+/* Pages: no toggle, so the question gets the same spacing */
+.faq-component.is-editing .faq__question {
+  @apply py-5;
+}
+
+.faq__question-text {
+  @apply text-(--faq-color);
+}
+
+.faq__icon {
+  @apply flex size-6 flex-none items-center justify-center border border-(--faq-accent) bg-white text-lg leading-none text-(--faq-accent);
+}
+
+.faq__toggle[aria-expanded='true'] .faq__icon {
+  @apply bg-(--faq-accent) text-white;
+}
+
+.faq__answer {
+  @apply pr-10 pb-5 text-(--faq-muted);
+
+  p {
+    @apply mt-0;
+  }
+
+  p + p {
+    @apply mt-4;
+  }
+
+  a {
+    @apply font-semibold text-(--faq-color) underline underline-offset-2 hover:text-(--faq-accent);
+  }
+}

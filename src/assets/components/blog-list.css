@@ -117,7 +117,9 @@
 
 /* ================= Listing variant ================= */
 
-.blog-list-component--listing {
+/* Blog Search (post sidebar) reuses the listing's search box, so it shares these colors */
+.blog-list-component--listing,
+.blog-search-component {
   --bl-color: #2f2828;
   --bl-muted: #756b6b;
   --bl-meta: #9c9292;

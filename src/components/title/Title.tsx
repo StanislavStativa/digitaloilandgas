@@ -22,9 +22,7 @@ export const Default = ({ params, fields, page }: TitleProps): JSX.Element => {
   const link: LinkField = {
     value: {
       href: datasource?.url?.path,
-      title:
-        (titleField?.value ? String(titleField.value) : undefined) ||
-        datasourceField?.value?.toString(),
+      title: (titleField?.value ? String(titleField.value) : undefined) || datasourceField?.value?.toString(),
     },
   };
 

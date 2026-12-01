@@ -117,7 +117,11 @@ describe('ColumnSplitter Component Error Handling should', () => {
   });
 
   it('handle non-numeric placeholder values', () => {
-    render(<ColumnSplitter {...{ ...mockColumnSplitterProps, params: { ...mockColumnSplitterProps.params, EnabledPlaceholders: 'abc,def' }, page: mockPage }} />);
+    render(
+      <ColumnSplitter
+        {...{ ...mockColumnSplitterProps, params: { ...mockColumnSplitterProps.params, EnabledPlaceholders: 'abc,def' }, page: mockPage }}
+      />,
+    );
     expect(getColumnSplitterDiv()).toBeInTheDocument();
   });
 });

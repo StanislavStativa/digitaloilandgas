@@ -30,12 +30,12 @@ describe('Container Component should', () => {
 
   it('extract and apply background image from BackgroundImage parameter', () => {
     render(<Container {...mockContainerPropsWithBackground} />);
-    expect(getContentDiv()).toHaveStyle({ backgroundImage: "url('/path/to/background.jpg')" });
+    expect(getContainerDiv()).toHaveStyle({ backgroundImage: "url('/path/to/background.jpg')" });
   });
 
   it('not apply background image when BackgroundImage is undefined', () => {
     render(<Container {...mockContainerPropsNoBackground} />);
-    expect(getContentDiv()).not.toHaveStyle({ backgroundImage: "url('/path/to/background.jpg')" });
+    expect(getContainerDiv()).not.toHaveStyle({ backgroundImage: "url('/path/to/background.jpg')" });
   });
 
   it('render Placeholder component with correct name', () => {
@@ -85,12 +85,18 @@ describe('Container Component Error Handling should', () => {
   });
 
   it('handle invalid mediaurl format', () => {
-    render(<Container {...{ ...mockContainerPropsWithBackground, params: { ...mockContainerPropsWithBackground.params, BackgroundImage: 'invalid-format' } }} />);
+    render(
+      <Container
+        {...{ ...mockContainerPropsWithBackground, params: { ...mockContainerPropsWithBackground.params, BackgroundImage: 'invalid-format' } }}
+      />,
+    );
     expect(getContainerDiv()).toBeInTheDocument();
   });
 
   it('handle empty DynamicPlaceholderId', () => {
-    render(<Container {...{ ...mockContainerPropsWithBackground, params: { ...mockContainerPropsWithBackground.params, DynamicPlaceholderId: '' } }} />);
+    render(
+      <Container {...{ ...mockContainerPropsWithBackground, params: { ...mockContainerPropsWithBackground.params, DynamicPlaceholderId: '' } }} />,
+    );
     expect(screen.getByTestId('placeholder-container-')).toBeInTheDocument();
   });
 

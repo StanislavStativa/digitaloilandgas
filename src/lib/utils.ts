@@ -1,18 +1,14 @@
 export function getBaseUrl(host?: string | null): string {
   if (host) {
-    const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
+    const protocol = process.env.NODE_ENV === 'development' ? 'http' : 'https';
     return `${protocol}://${host}`;
   }
-  return (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    process.env.NEXT_PUBLIC_BASE_URL ||
-    "http://localhost:3000"
-  );
+  return process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
 }
 
 export function getFullUrl(path: string, host?: string | null): string {
   const baseUrl = getBaseUrl(host);
-  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
   return `${baseUrl}${cleanPath}`;
 }
 
@@ -23,7 +19,7 @@ export function getFullUrl(path: string, host?: string | null): string {
  */
 export function readCheckbox(value: unknown, fallback = false): boolean {
   if (value === undefined || value === null) return fallback;
-  if (typeof value === "string") return ["1", "true"].includes(value.trim().toLowerCase());
+  if (typeof value === 'string') return ['1', 'true'].includes(value.trim().toLowerCase());
   return value === true || value === 1;
 }
 
@@ -33,7 +29,7 @@ export function readCheckbox(value: unknown, fallback = false): boolean {
  * @example cn("component", isEditing && "is-editing", params.styles)
  */
 export function cn(...classes: Array<string | false | null | undefined>): string {
-  return classes.filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+  return classes.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -42,5 +38,5 @@ export function cn(...classes: Array<string | false | null | undefined>): string
  * Missing ids become "".
  */
 export function normalizeId(id: string | null | undefined): string {
-  return (id ?? "").replace(/[{}-]/g, "").toLowerCase();
+  return (id ?? '').replace(/[{}-]/g, '').toLowerCase();
 }

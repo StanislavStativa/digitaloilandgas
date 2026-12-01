@@ -84,4 +84,3 @@ export const mockPartialDesignPropsEmpty = {
   },
   page: mockPage,
 };
-

@@ -29,9 +29,7 @@ export const Default = async ({ params, rendering, page }: BlogListProps) => {
   const locale = page?.locale ?? 'en';
 
   const [index, labels] = await Promise.all([
-    root && site
-      ? getBlogIndex({ site, language: locale, root, cached: !isEditing && !page?.mode?.isPreview })
-      : Promise.resolve(undefined),
+    root && site ? getBlogIndex({ site, language: locale, root, cached: !isEditing && !page?.mode?.isPreview }) : Promise.resolve(undefined),
     getDictionaryLabels(site, LABEL_DEFAULTS),
   ]);
   const itemPath = (page?.layout?.sitecore?.context as { itemPath?: string } | undefined)?.itemPath;
@@ -47,9 +45,7 @@ export const Default = async ({ params, rendering, page }: BlogListProps) => {
       className={cn('component blog-list-component blog-search-component', isEditing && 'is-editing', styles)}
     >
       <div className="component-content">
-        {isEditing && !root && (
-          <span className="is-empty-hint">Blog Search: select the blog page as the datasource (now: the parent page)</span>
-        )}
+        {isEditing && !root && <span className="is-empty-hint">Blog Search: select the blog page as the datasource (now: the parent page)</span>}
         <form role="search" className="blog-listing__search" action={action} method="get">
           <label htmlFor={inputId} className="blog-listing__sr-only">
             {labels.BlogSearch}

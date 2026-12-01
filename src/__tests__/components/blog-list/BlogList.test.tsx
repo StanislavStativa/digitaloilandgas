@@ -135,8 +135,7 @@ describe('BlogList (Listing variant)', () => {
 
   beforeEach(() => index.mockResolvedValue({ rootUrl: '/blog', posts }));
 
-  const listingProps = (options: Parameters<typeof makeProps>[0] = {}) =>
-    makeProps({ ...options, params: { Count: '', ...options.params } });
+  const listingProps = (options: Parameters<typeof makeProps>[0] = {}) => makeProps({ ...options, params: { Count: '', ...options.params } });
   const renderListing = async (props: BlogListProps) => render((await Listing(props)) ?? <></>);
 
   it('renders page 1 of All (9 cards), the category tabs A–Z and the pagination on the server', async () => {

@@ -17,7 +17,7 @@ export const makeProps = (
     isAutoplay?: CheckboxValue;
     isEditing?: boolean;
     id?: string;
-  } = {}
+  } = {},
 ): ImageSliderProps => {
   const { count = 3, showArrows, showDots, isAutoplay, isEditing = false, id = 'image-slider-1' } = options;
   const items = options.items ?? Array.from({ length: count }, (_, i) => makeItem(i + 1));

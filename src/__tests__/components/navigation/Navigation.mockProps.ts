@@ -83,16 +83,19 @@ export const mockNavigationProps = {
       Children: [],
       Styles: ['contact-style'],
     },
-  } as unknown as Record<string, {
-    Id: string;
-    DisplayName: string;
-    Title: { value: string } | null;
-    NavigationTitle: { value: string } | null;
-    Href: string;
-    Querystring: string;
-    Children: unknown[];
-    Styles: string[];
-  }>,
+  } as unknown as Record<
+    string,
+    {
+      Id: string;
+      DisplayName: string;
+      Title: { value: string } | null;
+      NavigationTitle: { value: string } | null;
+      Href: string;
+      Querystring: string;
+      Children: unknown[];
+      Styles: string[];
+    }
+  >,
   page: mockPage,
 } as unknown as Parameters<typeof import('../../../components/navigation/Navigation').Default>[0];
 
@@ -136,16 +139,19 @@ export const mockNavigationPropsFlat = {
       Children: [],
       Styles: [],
     },
-  } as unknown as Record<string, {
-    Id: string;
-    DisplayName: string;
-    Title: { value: string } | null;
-    NavigationTitle: { value: string } | null;
-    Href: string;
-    Querystring: string;
-    Children: unknown[];
-    Styles: string[];
-  }>,
+  } as unknown as Record<
+    string,
+    {
+      Id: string;
+      DisplayName: string;
+      Title: { value: string } | null;
+      NavigationTitle: { value: string } | null;
+      Href: string;
+      Querystring: string;
+      Children: unknown[];
+      Styles: string[];
+    }
+  >,
   page: mockPage,
 } as unknown as Parameters<typeof import('../../../components/navigation/Navigation').Default>[0];
 
@@ -171,16 +177,19 @@ export const mockNavigationPropsDisplayName = {
       Children: [],
       Styles: [],
     },
-  } as unknown as Record<string, {
-    Id: string;
-    DisplayName: string;
-    Title: { value: string } | null;
-    NavigationTitle: { value: string } | null;
-    Href: string;
-    Querystring: string;
-    Children: unknown[];
-    Styles: string[];
-  }>,
+  } as unknown as Record<
+    string,
+    {
+      Id: string;
+      DisplayName: string;
+      Title: { value: string } | null;
+      NavigationTitle: { value: string } | null;
+      Href: string;
+      Querystring: string;
+      Children: unknown[];
+      Styles: string[];
+    }
+  >,
   page: mockPage,
 } as unknown as Parameters<typeof import('../../../components/navigation/Navigation').Default>[0];
 
@@ -195,16 +204,18 @@ export const mockNavigationPropsEmpty = {
     styles: 'empty-styles',
     RenderingIdentifier: 'navigation-empty-id',
   },
-  fields: {} as unknown as Record<string, {
-    Id: string;
-    DisplayName: string;
-    Title: { value: string } | null;
-    NavigationTitle: { value: string } | null;
-    Href: string;
-    Querystring: string;
-    Children: unknown[];
-    Styles: string[];
-  }>,
+  fields: {} as unknown as Record<
+    string,
+    {
+      Id: string;
+      DisplayName: string;
+      Title: { value: string } | null;
+      NavigationTitle: { value: string } | null;
+      Href: string;
+      Querystring: string;
+      Children: unknown[];
+      Styles: string[];
+    }
+  >,
   page: mockPage,
 } as unknown as Parameters<typeof import('../../../components/navigation/Navigation').Default>[0];
-

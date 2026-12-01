@@ -1,13 +1,6 @@
 /** @jest-environment node */
 import { gqlLiteral, type AuthoringClient, type ItemInfo } from '../../../../scripts/blog-migration/load/client';
-import {
-  imageValue,
-  internalLink,
-  isLinkable,
-  mediaLink,
-  replaceAssetUrls,
-  replaceSiteLinks,
-} from '../../../../scripts/blog-migration/load/content';
+import { imageValue, internalLink, isLinkable, mediaLink, replaceAssetUrls, replaceSiteLinks } from '../../../../scripts/blog-migration/load/content';
 import { buildPostLayout, findArticleEntries, isInPlaceholder } from '../../../../scripts/blog-migration/load/layout';
 import type { LoadState, ItemState } from '../../../../scripts/blog-migration/load/state';
 import { ItemWriter, planFieldWrites } from '../../../../scripts/blog-migration/load/writer';
@@ -76,9 +69,7 @@ describe('field values', () => {
   });
 
   it('serializes GraphQL literals', () => {
-    expect(gqlLiteral({ name: 'a "b"', n: 1, list: [{ x: true }], skip: undefined })).toBe(
-      '{ name: "a \\"b\\"", n: 1, list: [{ x: true }] }',
-    );
+    expect(gqlLiteral({ name: 'a "b"', n: 1, list: [{ x: true }], skip: undefined })).toBe('{ name: "a \\"b\\"", n: 1, list: [{ x: true }] }');
   });
 });
 

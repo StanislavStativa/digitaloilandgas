@@ -1,10 +1,10 @@
-import Link from "next/link";
-import { ErrorPage, getCachedPageParams } from "@sitecore-content-sdk/nextjs";
-import client from "lib/sitecore-client";
-import scConfig from "sitecore.config";
-import Layout from "src/Layout";
-import Providers from "src/Providers";
-import { NextIntlClientProvider } from "next-intl";
+import Link from 'next/link';
+import { ErrorPage, getCachedPageParams } from '@sitecore-content-sdk/nextjs';
+import client from 'lib/sitecore-client';
+import scConfig from 'sitecore.config';
+import Layout from 'src/Layout';
+import Providers from 'src/Providers';
+import { NextIntlClientProvider } from 'next-intl';
 
 export default async function NotFound() {
   const { site, locale } = getCachedPageParams();
@@ -18,7 +18,7 @@ export default async function NotFound() {
       locale: locale || scConfig.defaultLanguage,
     });
   } catch (error) {
-    console.error("Error fetching 404 page:", error);
+    console.error('Error fetching 404 page:', error);
   }
 
   if (page) {

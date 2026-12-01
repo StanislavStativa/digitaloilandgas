@@ -1,12 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import { Default as Image, Banner } from '../../../components/image/Image';
-import {
-  mockImagePropsComplete,
-  mockImagePropsNoLink,
-  mockImagePropsNoFields,
-  mockBannerProps,
-} from './Image.mockProps';
+import { mockImagePropsComplete, mockImagePropsNoLink, mockImagePropsNoFields, mockBannerProps } from './Image.mockProps';
 
 const getImageComponent = (altText: string) => screen.getByAltText(altText).closest('.component');
 
@@ -126,10 +121,10 @@ describe('Image Component Edge Cases should', () => {
     const container = getImageComponent('Test Image Alt Text');
     expect(container).toBeInTheDocument();
     expect(container).toHaveClass('component', 'image');
-    
+
     const contentDiv = container?.querySelector('.component-content');
     expect(contentDiv).toBeInTheDocument();
-    
+
     const imageElement = screen.getByAltText('Test Image Alt Text');
     expect(imageElement).toBeInTheDocument();
   });
@@ -139,7 +134,7 @@ describe('Image Component Edge Cases should', () => {
       ...mockImagePropsComplete,
       params: {} as typeof mockImagePropsComplete.params,
     };
-    
+
     render(<Image {...propsWithoutParams} />);
     expect(screen.getByAltText('Test Image Alt Text')).toBeInTheDocument();
   });
@@ -149,7 +144,7 @@ describe('Image Component Edge Cases should', () => {
       ...mockImagePropsComplete,
       fields: null as unknown as typeof mockImagePropsComplete.fields,
     };
-    
+
     render(<Image {...propsWithNullFields} />);
     const component = document.querySelector('.component.image');
     expect(component).toBeInTheDocument();
@@ -161,7 +156,7 @@ describe('Image Component Edge Cases should', () => {
       ...mockImagePropsComplete,
       fields: undefined as unknown as typeof mockImagePropsComplete.fields,
     };
-    
+
     render(<Image {...propsWithUndefinedFields} />);
     const component = document.querySelector('.component.image');
     expect(component).toBeInTheDocument();
@@ -176,7 +171,7 @@ describe('Image Component Edge Cases should', () => {
         TargetUrl: mockImagePropsComplete.fields?.TargetUrl,
       } as unknown as typeof mockImagePropsComplete.fields,
     };
-    
+
     render(<Image {...propsWithoutImage} />);
     const component = document.querySelector('.component.image');
     expect(component).toBeInTheDocument();

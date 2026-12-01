@@ -1,12 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import ContentBlock from '../../../components/content-block/ContentBlock';
-import {
-  mockContentBlockProps,
-  mockContentBlockPropsSimple,
-  mockContentBlockPropsLong,
-  mockContentBlockPropsEmpty,
-} from './ContentBlock.mockProps';
+import { mockContentBlockProps, mockContentBlockPropsSimple, mockContentBlockPropsLong, mockContentBlockPropsEmpty } from './ContentBlock.mockProps';
 
 const getContentBlockDiv = () => document.querySelector('.contentBlock');
 

@@ -38,12 +38,7 @@ const SitecoreStyles = ({
         if (isStylesheet) {
           return (
             <Fragment key={href}>
-              <link
-                rel="preload"
-                href={href}
-                as="style"
-                onLoad={(e) => applyStylesheetOnLoad(e.currentTarget)}
-              />
+              <link rel="preload" href={href} as="style" onLoad={(e) => applyStylesheetOnLoad(e.currentTarget)} />
               <noscript>
                 <link rel="stylesheet" href={href} />
               </noscript>

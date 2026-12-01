@@ -75,10 +75,6 @@
   @apply md:text-xl md:leading-6 desktop:text-2xl desktop:leading-[1.813rem];
 }
 
-.blog-card:hover .blog-card__title {
-  @apply underline underline-offset-4;
-}
-
 .blog-card__summary,
 .blog-card__meta {
   @apply text-base leading-6 md:text-[1.063rem] md:leading-[1.625rem] desktop:text-lg desktop:leading-[1.688rem];
@@ -90,7 +86,7 @@
 
 /* Pinned to the bottom so dates line up across a row */
 .blog-card__meta {
-  @apply mt-auto flex items-center justify-between gap-4 text-(--bl-meta);
+  @apply flex items-center justify-between gap-4 text-(--bl-meta);
 }
 
 .blog-card__reading-time {

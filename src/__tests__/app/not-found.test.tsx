@@ -39,9 +39,7 @@ jest.mock('@sitecore-content-sdk/nextjs', () => ({
 }));
 
 jest.mock('next-intl', () => ({
-  NextIntlClientProvider: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="next-intl-provider">{children}</div>
-  ),
+  NextIntlClientProvider: ({ children }: { children: React.ReactNode }) => <div data-testid="next-intl-provider">{children}</div>,
 }));
 
 jest.mock('next-intl/server', () => ({
@@ -50,16 +48,12 @@ jest.mock('next-intl/server', () => ({
 
 jest.mock('src/Layout', () => ({
   __esModule: true,
-  default: ({ page }: { page: Page }) => (
-    <div data-testid="sitecore-error-layout">{page.layout.sitecore.route?.displayName}</div>
-  ),
+  default: ({ page }: { page: Page }) => <div data-testid="sitecore-error-layout">{page.layout.sitecore.route?.displayName}</div>,
 }));
 
 jest.mock('src/Providers', () => ({
   __esModule: true,
-  default: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="sitecore-providers">{children}</div>
-  ),
+  default: ({ children }: { children: React.ReactNode }) => <div data-testid="sitecore-providers">{children}</div>,
 }));
 
 const mockGetErrorPage = jest.mocked(client.getErrorPage);
@@ -79,9 +73,7 @@ describe('not-found page', () => {
 
       expect(screen.getByTestId('next-intl-provider')).toBeInTheDocument();
       expect(screen.getByTestId('sitecore-providers')).toBeInTheDocument();
-      expect(screen.getByTestId('sitecore-error-layout')).toHaveTextContent(
-        'Sitecore 404 Error Page'
-      );
+      expect(screen.getByTestId('sitecore-error-layout')).toHaveTextContent('Sitecore 404 Error Page');
       expect(mockGetErrorPage).toHaveBeenCalledWith(ErrorPageType.NotFound, {
         site: MOCK_SITE,
         locale: MOCK_LOCALE,

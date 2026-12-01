@@ -144,10 +144,7 @@ describe('getCategories', () => {
   });
 
   it('follows the given order (any ID format) and skips categories without posts', () => {
-    expect(getCategories(posts, ['{AAAA-0001}', '{DDDD-0004}', '{BBBB-0002}']).map((c) => c.slug)).toEqual([
-      'technology',
-      'business',
-    ]);
+    expect(getCategories(posts, ['{AAAA-0001}', '{DDDD-0004}', '{BBBB-0002}']).map((c) => c.slug)).toEqual(['technology', 'business']);
   });
 });
 
@@ -204,27 +201,19 @@ describe('getRelatedPosts', () => {
   const ids = (result: ReturnType<typeof getRelatedPosts>) => result.map((post) => post.id);
 
   it('puts the hand-picked posts first, in authored order and any ID format', () => {
-    expect(ids(getRelatedPosts(posts, { currentId: 'post1', relatedIds: ['{POST5}', 'post2'], count: 3 }))).toEqual([
-      'post5',
-      'post2',
-    ]);
+    expect(ids(getRelatedPosts(posts, { currentId: 'post1', relatedIds: ['{POST5}', 'post2'], count: 3 }))).toEqual(['post5', 'post2']);
   });
 
   it('fills up with the latest posts sharing a category, never the current post or duplicates', () => {
-    expect(
-      ids(getRelatedPosts(posts, { currentId: 'post1', relatedIds: ['post4'], categoryIds: ['{BBBB-0002}'], count: 3 })),
-    ).toEqual(['post4', 'post3']);
-    expect(ids(getRelatedPosts(posts, { currentId: 'post9', categoryIds: ['cccc0003', 'bbbb0002'], count: 3 }))).toEqual([
-      'post1',
-      'post2',
+    expect(ids(getRelatedPosts(posts, { currentId: 'post1', relatedIds: ['post4'], categoryIds: ['{BBBB-0002}'], count: 3 }))).toEqual([
+      'post4',
       'post3',
     ]);
+    expect(ids(getRelatedPosts(posts, { currentId: 'post9', categoryIds: ['cccc0003', 'bbbb0002'], count: 3 }))).toEqual(['post1', 'post2', 'post3']);
   });
 
   it('skips picked posts that are not in the index or are the current post, and caps at count', () => {
-    expect(ids(getRelatedPosts(posts, { currentId: 'post2', relatedIds: ['gone', 'post2', 'post1', 'post3'], count: 1 }))).toEqual([
-      'post1',
-    ]);
+    expect(ids(getRelatedPosts(posts, { currentId: 'post2', relatedIds: ['gone', 'post2', 'post1', 'post3'], count: 1 }))).toEqual(['post1']);
     expect(getRelatedPosts(posts, { currentId: 'post1', count: 3 })).toEqual([]);
   });
 });

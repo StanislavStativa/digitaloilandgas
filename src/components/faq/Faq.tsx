@@ -15,8 +15,7 @@ const LABEL_DEFAULTS = {
 
 const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
-const isComplete = (item: FaqItem) =>
-  Boolean(text(getFieldValue(item.title)?.value) && text(getFieldValue(item.description)?.value));
+const isComplete = (item: FaqItem) => Boolean(text(getFieldValue(item.title)?.value) && text(getFieldValue(item.description)?.value));
 
 /**
  * FAQ: an accordion of the "Accordion Item" children of its "Accordion" datasource (ComponentQuery).
@@ -55,9 +54,7 @@ export const Default = async ({ fields, params, rendering, page }: FaqProps) => 
   return (
     <section id={sectionId} className={cn('component faq-component', isEditing && 'is-editing', styles)}>
       <div className="component-content">
-        <h2 className="faq__heading">
-          {isEditing || text(headingField?.value) ? <Text field={headingField} /> : labels.BlogFaq}
-        </h2>
+        <h2 className="faq__heading">{isEditing || text(headingField?.value) ? <Text field={headingField} /> : labels.BlogFaq}</h2>
 
         {isEditing && (
           <span className="is-empty-hint">

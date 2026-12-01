@@ -1,12 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import { Default as Promo, WithText as PromoWithText } from '../../../components/promo/Promo';
-import {
-  mockPromoPropsDefault,
-  mockPromoPropsWithText,
-  mockPromoPropsMinimal,
-  mockPromoPropsNoFields,
-} from './Promo.mockProps';
+import { mockPromoPropsDefault, mockPromoPropsWithText, mockPromoPropsMinimal, mockPromoPropsNoFields } from './Promo.mockProps';
 
 const getPromoDiv = () => document.querySelector('.promo');
 
@@ -158,13 +153,13 @@ describe('Promo Component Edge Cases should', () => {
     const container = getPromoDiv();
     expect(container).toBeInTheDocument();
     expect(container).toHaveClass('component', 'promo');
-    
+
     const contentDiv = container?.querySelector('.component-content');
     expect(contentDiv).toBeInTheDocument();
-    
+
     const iconDiv = contentDiv?.querySelector('.field-promoicon');
     expect(iconDiv).toBeInTheDocument();
-    
+
     const textDiv = contentDiv?.querySelector('.field-promotext');
     expect(textDiv).toBeInTheDocument();
   });
@@ -174,7 +169,7 @@ describe('Promo Component Edge Cases should', () => {
       ...mockPromoPropsDefault,
       params: {} as typeof mockPromoPropsDefault.params,
     };
-    
+
     render(<Promo {...propsWithoutParams} />);
     expect(screen.getByAltText('Promo Icon')).toBeInTheDocument();
   });
@@ -184,7 +179,7 @@ describe('Promo Component Edge Cases should', () => {
       ...mockPromoPropsDefault,
       fields: null as unknown as typeof mockPromoPropsDefault.fields,
     };
-    
+
     render(<Promo {...propsWithNullFields} />);
     expect(screen.getByText('Promo')).toBeInTheDocument();
   });
@@ -194,7 +189,7 @@ describe('Promo Component Edge Cases should', () => {
       ...mockPromoPropsDefault,
       fields: undefined as unknown as typeof mockPromoPropsDefault.fields,
     };
-    
+
     render(<Promo {...propsWithUndefinedFields} />);
     expect(screen.getByText('Promo')).toBeInTheDocument();
   });
@@ -208,7 +203,7 @@ describe('Promo Component Edge Cases should', () => {
         PromoText2: mockPromoPropsDefault.fields.PromoText2,
       } as unknown as typeof mockPromoPropsDefault.fields,
     };
-    
+
     render(<Promo {...propsWithoutLink} />);
     expect(screen.getByAltText('Promo Icon')).toBeInTheDocument();
     const text = screen.getByText(/promotional text/i);

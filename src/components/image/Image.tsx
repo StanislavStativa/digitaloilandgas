@@ -67,15 +67,10 @@ export const Default: React.FC<ImageProps> = (props) => {
   // Expose the authored image height to CSS: the "object-cover" style keeps the
   // image at this height while it stretches to the full column width.
   const imageHeight = Number(imageField?.value?.height);
-  const wrapperStyle =
-    imageHeight > 0 ? ({ '--image-height': `${imageHeight}px` } as React.CSSProperties) : undefined;
+  const wrapperStyle = imageHeight > 0 ? ({ '--image-height': `${imageHeight}px` } as React.CSSProperties) : undefined;
 
   return (
-    <ImageWrapper
-      className={`component image ${styles}`}
-      id={typeof id === 'string' ? id : undefined}
-      style={wrapperStyle}
-    >
+    <ImageWrapper className={`component image ${styles}`} id={typeof id === 'string' ? id : undefined} style={wrapperStyle}>
       {shouldWrapWithLink ? <CompatibleLink field={targetUrlField}>{image}</CompatibleLink> : image}
       <figcaption className="image-caption field-imagecaption">
         <Text tag="span" field={imageCaptionField} />

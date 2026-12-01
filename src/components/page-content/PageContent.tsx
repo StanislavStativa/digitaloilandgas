@@ -1,8 +1,5 @@
 import React, { JSX } from 'react';
-import {
-  RichText as ContentSdkRichText,
-  RichTextField,
-} from '@sitecore-content-sdk/nextjs';
+import { RichText as ContentSdkRichText, RichTextField } from '@sitecore-content-sdk/nextjs';
 import StructuredData from 'components/structured-data/StructuredData';
 import { buildArticleJsonLd } from 'src/lib/structured-data/schema';
 import { PageContentProps } from './page-content.props';
@@ -16,12 +13,7 @@ export const Default = ({ params, fields, page }: PageContentProps): JSX.Element
   const articleBodyHtml = field?.value ? String(field.value) : undefined;
 
   return (
-    <article
-      className={`component content ${styles}`}
-      id={id}
-      itemScope
-      itemType="https://schema.org/Article"
-    >
+    <article className={`component content ${styles}`} id={id} itemScope itemType="https://schema.org/Article">
       <div className="component-content">
         <div className="field-content" itemProp="articleBody">
           {field ? <ContentSdkRichText field={field} /> : '[Content]'}

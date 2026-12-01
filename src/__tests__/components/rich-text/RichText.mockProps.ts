@@ -73,4 +73,3 @@ export const mockRichTextPropsNoFields = {
   fields: null as unknown as typeof mockRichTextProps.fields,
   page: mockPage,
 };
-

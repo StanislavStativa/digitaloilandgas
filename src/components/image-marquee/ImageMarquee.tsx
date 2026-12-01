@@ -64,11 +64,7 @@ export const Default: FC<ImageMarqueeProps> = ({ fields, params, page }) => {
     ));
 
   return (
-    <div
-      id={typeof id === 'string' ? id : undefined}
-      className={cn('component', isEditing && 'is-editing', styles)}
-      style={style}
-    >
+    <div id={typeof id === 'string' ? id : undefined} className={cn('component', isEditing && 'is-editing', styles)} style={style}>
       <div className="component-content image-marquee">
         <div className="image-marquee__track">
           {renderItems(images)}

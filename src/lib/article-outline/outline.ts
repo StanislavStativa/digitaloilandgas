@@ -45,9 +45,7 @@ const build = (route: RouteData): ArticleOutline => {
 
   // Ids already in the HTML first, so generated ones never collide with them
   const registry = createIdRegistry();
-  found.forEach(([, contribution]) =>
-    contribution.entries.forEach((entry) => entry.fixedId && registry.reserve(entry.fixedId)),
-  );
+  found.forEach(([, contribution]) => contribution.entries.forEach((entry) => entry.fixedId && registry.reserve(entry.fixedId)));
 
   const entries: OutlineEntry[] = [];
   const byRendering = new Map<string, RenderingOutline>();

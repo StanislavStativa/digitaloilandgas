@@ -23,8 +23,7 @@ interface Node {
   sourceCodeLocation?: { startTag?: { startOffset: number } } | null;
 }
 
-const textOf = (node: Node): string =>
-  node.nodeName === '#text' ? (node.value ?? '') : (node.childNodes ?? []).map(textOf).join('');
+const textOf = (node: Node): string => (node.nodeName === '#text' ? (node.value ?? '') : (node.childNodes ?? []).map(textOf).join(''));
 
 /**
  * Finds the h1–h4 headings of a Rich Text value, in document order. Headings without text are skipped.

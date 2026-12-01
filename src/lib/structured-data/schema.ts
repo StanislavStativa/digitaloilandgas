@@ -25,11 +25,7 @@ export interface OrganizationSchema {
   description?: string;
 }
 
-export function generateWebSiteSchema(
-  siteName: string,
-  siteUrl: string,
-  description?: string
-): JsonLdValue {
+export function generateWebSiteSchema(siteName: string, siteUrl: string, description?: string): JsonLdValue {
   const schema: { [key: string]: JsonLdValue } = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -49,12 +45,7 @@ export function generateWebSiteSchema(
   return schema as JsonLdValue;
 }
 
-export function generateOrganizationSchema(
-  name: string,
-  url: string,
-  logo?: string,
-  description?: string
-): JsonLdValue {
+export function generateOrganizationSchema(name: string, url: string, logo?: string, description?: string): JsonLdValue {
   const schema: { [key: string]: JsonLdValue } = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -120,8 +111,7 @@ const extractFaqEntriesFromHtml = (html?: string): Array<{ question: string; ans
   if (!html) return [];
 
   const entries: Array<{ question: string; answer: string }> = [];
-  const detailsRe =
-    /<details[\s\S]*?>[\s\S]*?<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi;
+  const detailsRe = /<details[\s\S]*?>[\s\S]*?<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi;
   const strip = (v: string) =>
     v
       .replace(/<[^>]+>/g, ' ')
@@ -149,11 +139,7 @@ const extractAddressTextFromHtml = (html?: string): string | undefined => {
   return addressText || undefined;
 };
 
-export function buildArticleJsonLd(input: {
-  headline?: string;
-  articleBodyHtml?: string;
-  inLanguage?: string;
-}): ArticleJsonLd {
+export function buildArticleJsonLd(input: { headline?: string; articleBodyHtml?: string; inLanguage?: string }): ArticleJsonLd {
   const articleBody = input.articleBodyHtml ? stripHtml(input.articleBodyHtml) : undefined;
 
   return {
@@ -212,18 +198,11 @@ export function buildBlogPostingJsonLd(input: {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    ...(Object.fromEntries(
-      Object.entries(fields).filter(([, value]) => value !== undefined && value !== ''),
-    ) as Record<string, JsonLdValue>),
+    ...(Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined && value !== '')) as Record<string, JsonLdValue>),
   };
 }
 
-export function buildProductJsonLd(input: {
-  name?: string;
-  descriptionHtml?: string;
-  image?: string | string[];
-  url?: string;
-}): ProductJsonLd {
+export function buildProductJsonLd(input: { name?: string; descriptionHtml?: string; image?: string | string[]; url?: string }): ProductJsonLd {
   const description = input.descriptionHtml ? stripHtml(input.descriptionHtml) : undefined;
 
   return {
@@ -260,12 +239,9 @@ export function buildPlaceJsonLd(input: {
   };
 }
 
-export function buildFaqPageJsonLd(input: {
-  html?: string;
-  mainEntity?: Array<{ question: string; answer: string }>;
-}): FaqPageJsonLd | null {
+export function buildFaqPageJsonLd(input: { html?: string; mainEntity?: Array<{ question: string; answer: string }> }): FaqPageJsonLd | null {
   const faqEntries = input.mainEntity ?? extractFaqEntriesFromHtml(input.html);
-  
+
   if (faqEntries.length === 0) {
     return null;
   }
@@ -283,4 +259,3 @@ export function buildFaqPageJsonLd(input: {
     })),
   };
 }
- 

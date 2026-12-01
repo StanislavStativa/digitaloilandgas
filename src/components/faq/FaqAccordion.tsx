@@ -26,13 +26,7 @@ export const FaqAccordion = ({ idPrefix, items }: FaqAccordionProps) => {
         return (
           <div key={item.id} className="faq__item">
             <h3 className="faq__question">
-              <button
-                type="button"
-                className="faq__toggle"
-                aria-expanded={expanded}
-                aria-controls={panelId}
-                onClick={() => toggle(index)}
-              >
+              <button type="button" className="faq__toggle" aria-expanded={expanded} aria-controls={panelId} onClick={() => toggle(index)}>
                 <span className="faq__question-text">{item.title}</span>
                 <span className="faq__icon" aria-hidden="true">
                   {expanded ? '−' : '+'}

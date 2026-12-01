@@ -33,6 +33,9 @@ jest.mock('@sitecore-content-sdk/nextjs', () => ({
       },
       layout: {
         sitecore: {
+          context: {
+            itemPath: '/',
+          },
           route: {
             fields: {
               Title: {

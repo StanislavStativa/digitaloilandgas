@@ -116,9 +116,9 @@ describe('sanitizeArticle', () => {
 
   it('opens site links in the same tab and external links in a new one', () => {
     const ctx = context();
-    expect(
-      clean('<p><a href="/en/blog/known-post" target="_blank">post</a> <a href="https://x.test/" target="_blank">ext</a></p>', ctx),
-    ).toBe('<p><a href="/insights/blog/known-post">post</a> <a href="https://x.test/" target="_blank" rel="noopener noreferrer">ext</a></p>');
+    expect(clean('<p><a href="/en/blog/known-post" target="_blank">post</a> <a href="https://x.test/" target="_blank">ext</a></p>', ctx)).toBe(
+      '<p><a href="/insights/blog/known-post">post</a> <a href="https://x.test/" target="_blank" rel="noopener noreferrer">ext</a></p>',
+    );
     expect(ctx.links.map((l) => Boolean(l.newTab))).toEqual([false, true]);
   });
 
@@ -170,7 +170,10 @@ describe('sanitizeArticle', () => {
 
   it('replaces YouTube embeds with a link and drops other embeds with a warning', () => {
     const ctx = context();
-    const html = clean('<div><iframe src="https://www.youtube.com/embed/9a7oyhsnGCM?rel=0"></iframe></div><iframe src="https://maps.example/x"></iframe>', ctx);
+    const html = clean(
+      '<div><iframe src="https://www.youtube.com/embed/9a7oyhsnGCM?rel=0"></iframe></div><iframe src="https://maps.example/x"></iframe>',
+      ctx,
+    );
     expect(html).toBe(
       '<p><a href="https://www.youtube.com/watch?v=9a7oyhsnGCM" target="_blank" rel="noopener noreferrer">Watch the video on YouTube</a></p>',
     );
@@ -193,7 +196,9 @@ describe('sanitizeArticle', () => {
 
 describe('FAQ in the body', () => {
   it('extracts questions under sub-headings', () => {
-    const result = extractBodyFaq('<p>Intro</p>\n<h2>FAQ</h2>\n<h3>Why?</h3>\n<p>Because.</p>\n<h3>How?</h3>\n<p>Like <strong>this</strong>.</p>\n<h2>Next</h2>\n<p>End</p>');
+    const result = extractBodyFaq(
+      '<p>Intro</p>\n<h2>FAQ</h2>\n<h3>Why?</h3>\n<p>Because.</p>\n<h3>How?</h3>\n<p>Like <strong>this</strong>.</p>\n<h2>Next</h2>\n<p>End</p>',
+    );
     expect(result.faq).toEqual({
       heading: 'FAQ',
       items: [

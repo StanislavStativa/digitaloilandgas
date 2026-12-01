@@ -9,21 +9,14 @@ export interface AiJsonResponseOptions {
   staleWhileRevalidate?: number;
 }
 
-function buildCacheControl(
-  maxAge: number,
-  options?: { sMaxAge?: number; staleWhileRevalidate?: number }
-): string {
+function buildCacheControl(maxAge: number, options?: { sMaxAge?: number; staleWhileRevalidate?: number }): string {
   const parts = [`public`, `max-age=${maxAge}`];
   if (options?.sMaxAge != null) parts.push(`s-maxage=${options.sMaxAge}`);
-  if (options?.staleWhileRevalidate != null)
-    parts.push(`stale-while-revalidate=${options.staleWhileRevalidate}`);
+  if (options?.staleWhileRevalidate != null) parts.push(`stale-while-revalidate=${options.staleWhileRevalidate}`);
   return parts.join(', ');
 }
 
-export function aiJsonResponse<T>(
-  data: T,
-  options?: AiJsonResponseOptions
-): NextResponse {
+export function aiJsonResponse<T>(data: T, options?: AiJsonResponseOptions): NextResponse {
   const maxAge = options?.maxAge ?? DEFAULT_MAX_AGE;
   const status = options?.status ?? 200;
   const cacheControl = buildCacheControl(maxAge, {

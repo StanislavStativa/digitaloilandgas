@@ -1,12 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import { Default as LinkList } from '../../../components/link-list/LinkList';
-import {
-  mockLinkListProps,
-  mockLinkListPropsSingle,
-  mockLinkListPropsEven,
-  mockLinkListPropsNoData,
-} from './LinkList.mockProps';
+import { mockLinkListProps, mockLinkListPropsSingle, mockLinkListPropsEven, mockLinkListPropsNoData } from './LinkList.mockProps';
 
 const getLinkListDiv = () => document.querySelector('.link-list');
 const getListItems = () => document.querySelectorAll('li');
@@ -151,7 +146,7 @@ describe('LinkList Component Accessibility should', () => {
 
   it('provide meaningful link text', () => {
     render(<LinkList {...mockLinkListProps} />);
-    screen.getAllByRole('link').forEach(link => {
+    screen.getAllByRole('link').forEach((link) => {
       expect(link).toHaveAccessibleName();
     });
   });
@@ -163,14 +158,14 @@ describe('LinkList Component Edge Cases should', () => {
     const container = getLinkListDiv();
     expect(container).toBeInTheDocument();
     expect(container).toHaveClass('component', 'link-list');
-    
+
     const contentDiv = container?.querySelector('.component-content');
     expect(contentDiv).toBeInTheDocument();
-    
+
     const title = contentDiv?.querySelector('h3');
     expect(title).toBeInTheDocument();
     expect(title).toHaveTextContent('Link List Title');
-    
+
     const list = contentDiv?.querySelector('ul');
     expect(list).toBeInTheDocument();
   });
@@ -180,7 +175,7 @@ describe('LinkList Component Edge Cases should', () => {
       ...mockLinkListProps,
       params: {} as typeof mockLinkListProps.params,
     };
-    
+
     render(<LinkList {...propsWithoutParams} />);
     expect(screen.getByText('Link List Title')).toBeInTheDocument();
   });
@@ -190,7 +185,7 @@ describe('LinkList Component Edge Cases should', () => {
       ...mockLinkListProps,
       fields: null as unknown as typeof mockLinkListProps.fields,
     };
-    
+
     render(<LinkList {...propsWithNullFields} />);
     expect(screen.getByText('Link List')).toBeInTheDocument();
   });
@@ -200,7 +195,7 @@ describe('LinkList Component Edge Cases should', () => {
       ...mockLinkListProps,
       fields: undefined as unknown as typeof mockLinkListProps.fields,
     };
-    
+
     render(<LinkList {...propsWithUndefinedFields} />);
     expect(screen.getByText('Link List')).toBeInTheDocument();
   });
@@ -219,7 +214,7 @@ describe('LinkList Component Edge Cases should', () => {
         },
       },
     };
-    
+
     render(<LinkList {...propsWithEmptyLinks} />);
     expect(screen.getByText('Link List Title')).toBeInTheDocument();
     expect(document.querySelector('ul')).toBeInTheDocument();

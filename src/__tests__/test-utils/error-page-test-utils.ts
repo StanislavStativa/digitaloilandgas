@@ -3,8 +3,7 @@ import type { Page, PageMode } from '@sitecore-content-sdk/nextjs';
 export const FALLBACK_404_TITLE = 'Page not found';
 export const FALLBACK_404_MESSAGE = 'This page does not exist.';
 export const FALLBACK_500_TITLE = '500 Internal Server Error';
-export const FALLBACK_500_MESSAGE =
-  'There is a problem with the resource you are looking for, and it cannot be displayed.';
+export const FALLBACK_500_MESSAGE = 'There is a problem with the resource you are looking for, and it cannot be displayed.';
 export const FALLBACK_HOME_LINK = 'Go to the Home page';
 
 export const MOCK_SITE = 'test-site';
@@ -40,15 +39,9 @@ export function createMockErrorPage(routeName: string, displayTitle?: string): P
   } as Page;
 }
 
-export const MOCK_NOT_FOUND_PAGE = createMockErrorPage(
-  '404-error-page',
-  'Sitecore 404 Error Page'
-);
+export const MOCK_NOT_FOUND_PAGE = createMockErrorPage('404-error-page', 'Sitecore 404 Error Page');
 
-export const MOCK_SERVER_ERROR_PAGE = createMockErrorPage(
-  '500-error-page',
-  'Sitecore 500 Error Page'
-);
+export const MOCK_SERVER_ERROR_PAGE = createMockErrorPage('500-error-page', 'Sitecore 500 Error Page');
 
 /** Matches `@sitecore-content-sdk/nextjs` ErrorPage enum values */
 export const ErrorPageType = {

@@ -63,12 +63,15 @@ jest.mock('@sitecore-content-sdk/nextjs', () => ({
     }
     return <span {...props}>{field?.value?.text || ''}</span>;
   },
-  Placeholder: ({ name, rendering, ...props }) => (
+  // componentMap / page are React props of the real placeholder, not DOM attributes
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  Placeholder: ({ name, rendering, componentMap, page, ...props }) => (
     <div data-testid={`placeholder-${name}`} {...props}>
       Placeholder: {name}
     </div>
   ),
-  AppPlaceholder: ({ name, rendering, ...props }) => (
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  AppPlaceholder: ({ name, rendering, componentMap, page, ...props }) => (
     <div data-testid={`placeholder-${name}`} {...props}>
       Placeholder: {name}
     </div>

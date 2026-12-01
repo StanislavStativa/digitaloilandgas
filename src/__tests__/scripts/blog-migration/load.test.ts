@@ -7,6 +7,11 @@ import { ItemWriter, planFieldWrites } from '../../../../scripts/blog-migration/
 import { bracedId, deterministicId, shortId, slugify } from '../../../../scripts/blog-migration/lib/ids';
 import type { AssetRef, LinkRef } from '../../../../scripts/blog-migration/types';
 
+// The CLI logger prints progress to the console; keep the test output clean
+jest.mock('../../../../scripts/blog-migration/lib/log', () => ({
+  log: { step: jest.fn(), info: jest.fn(), ok: jest.fn(), change: jest.fn(), skip: jest.fn(), warn: jest.fn(), error: jest.fn() },
+}));
+
 const RT = '{11111111-1111-1111-1111-111111111111}';
 const FAQ = '{22222222-2222-2222-2222-222222222222}';
 const OTHER = '{33333333-3333-3333-3333-333333333333}';

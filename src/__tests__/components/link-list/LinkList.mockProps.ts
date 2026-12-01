@@ -185,4 +185,3 @@ export const mockLinkListPropsNoData = {
   } as unknown as typeof mockLinkListProps.fields,
   page: mockPage,
 };
-

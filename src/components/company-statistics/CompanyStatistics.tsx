@@ -34,10 +34,7 @@ export const Default: FC<CompanyStatisticsProps> = ({ fields, params, page }) =>
   const statistics = datasource?.children?.results || [];
 
   return (
-    <div
-      id={typeof id === 'string' ? id : undefined}
-      className={cn('component', isEditing && 'is-editing', styles)}
-    >
+    <div id={typeof id === 'string' ? id : undefined} className={cn('component', isEditing && 'is-editing', styles)}>
       <div className="component-content company-statistics">
         <ul className="company-statistics__list">
           {statistics.map((item) => (
@@ -45,7 +42,7 @@ export const Default: FC<CompanyStatisticsProps> = ({ fields, params, page }) =>
               <p
                 className={cn(
                   'company-statistics__value',
-                  readCheckbox(getFieldValue(item.isNegative?.jsonValue)?.value) && 'company-statistics__value--negative'
+                  readCheckbox(getFieldValue(item.isNegative?.jsonValue)?.value) && 'company-statistics__value--negative',
                 )}
               >
                 <ContentSdkText field={getFieldValue(item.prefix)} tag="span" />

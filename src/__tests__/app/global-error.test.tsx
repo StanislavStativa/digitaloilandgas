@@ -37,16 +37,12 @@ jest.mock('@sitecore-content-sdk/nextjs', () => ({
 
 jest.mock('src/Layout', () => ({
   __esModule: true,
-  default: ({ page }: { page: Page }) => (
-    <div data-testid="sitecore-error-layout">{page.layout.sitecore.route?.displayName}</div>
-  ),
+  default: ({ page }: { page: Page }) => <div data-testid="sitecore-error-layout">{page.layout.sitecore.route?.displayName}</div>,
 }));
 
 jest.mock('src/Providers', () => ({
   __esModule: true,
-  default: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="sitecore-providers">{children}</div>
-  ),
+  default: ({ children }: { children: React.ReactNode }) => <div data-testid="sitecore-providers">{children}</div>,
 }));
 
 const mockGetErrorPage = jest.mocked(client.getErrorPage);
@@ -65,9 +61,7 @@ describe('global-error page', () => {
       expect(screen.getByText('Loading...')).toBeInTheDocument();
 
       await waitFor(() => {
-        expect(screen.getByTestId('sitecore-error-layout')).toHaveTextContent(
-          'Sitecore 500 Error Page'
-        );
+        expect(screen.getByTestId('sitecore-error-layout')).toHaveTextContent('Sitecore 500 Error Page');
       });
 
       expect(screen.getByTestId('sitecore-providers')).toBeInTheDocument();

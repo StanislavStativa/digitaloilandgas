@@ -193,9 +193,7 @@ describe('Footer', () => {
       const [who, what] = defaultGroups();
       const linkedWho = { ...who, titleLink: { jsonValue: { value: { href: '/who-we-are' } } } };
       const emptyWhat = { ...what, titleLink: { jsonValue: { value: { href: '' } } } };
-      const { container } = render(
-        <Footer {...makeProps({ datasource: makeDatasource({ sections: { results: [linkedWho, emptyWhat] } }) })} />,
-      );
+      const { container } = render(<Footer {...makeProps({ datasource: makeDatasource({ sections: { results: [linkedWho, emptyWhat] } }) })} />);
 
       const titles = container.querySelectorAll('.footer-nav__title');
       // The link sits inline inside the block title, so only the text is clickable

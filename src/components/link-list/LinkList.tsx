@@ -5,12 +5,7 @@ import { getDatasource } from 'lib/component-props';
 import { LinkListItemProps, LinkListProps } from './link-list.props';
 
 const LinkListItem = ({ index, total, field }: LinkListItemProps) => {
-  const classNames = [
-    `item${index}`,
-    index % 2 === 0 ? 'odd' : 'even',
-    index === 0 ? 'first' : '',
-    index === total - 1 ? 'last' : '',
-  ]
+  const classNames = [`item${index}`, index % 2 === 0 ? 'odd' : 'even', index === 0 ? 'first' : '', index === total - 1 ? 'last' : '']
     .filter(Boolean)
     .join(' ');
 
@@ -36,16 +31,9 @@ export const Default = ({ params, fields }: LinkListProps) => {
     }
 
     const links = results
-      .filter((element): element is typeof element & { field: { link: LinkField } } =>
-        Boolean(element?.field?.link)
-      )
+      .filter((element): element is typeof element & { field: { link: LinkField } } => Boolean(element?.field?.link))
       .map((element, index) => (
-        <LinkListItem
-          key={`${index}-${element.field.link.value?.href ?? index}`}
-          index={index}
-          total={results.length}
-          field={element.field.link}
-        />
+        <LinkListItem key={`${index}-${element.field.link.value?.href ?? index}`} index={index} total={results.length} field={element.field.link} />
       ));
 
     return (

@@ -1,12 +1,5 @@
 import type { RouteData } from '@sitecore-content-sdk/nextjs';
-import {
-  addHeadingIds,
-  createIdRegistry,
-  findHeadings,
-  getArticleOutline,
-  isArticlePlaceholder,
-  slugify,
-} from 'lib/article-outline';
+import { addHeadingIds, createIdRegistry, findHeadings, getArticleOutline, isArticlePlaceholder, slugify } from 'lib/article-outline';
 
 const richText = (uid: string, html: string) => ({ uid, componentName: 'RichText', fields: { Text: { value: html } } });
 
@@ -52,12 +45,7 @@ describe('createIdRegistry', () => {
   it('numbers duplicates from 2, skips reserved ids, and falls back for empty slugs', () => {
     const registry = createIdRegistry();
     registry.reserve('summary-2');
-    expect(['Summary', 'Summary', 'Summary', '—'].map((text) => registry.claim(text))).toEqual([
-      'summary',
-      'summary-3',
-      'summary-4',
-      'section',
-    ]);
+    expect(['Summary', 'Summary', 'Summary', '—'].map((text) => registry.claim(text))).toEqual(['summary', 'summary-3', 'summary-4', 'section']);
   });
 });
 
@@ -116,10 +104,7 @@ describe('getArticleOutline', () => {
   });
 
   it('dedupes ids across components and keeps ids typed in the editor', () => {
-    const route = postRoute([
-      richText('rt1', '<h2>Overview</h2>'),
-      richText('rt2', '<h2>Overview</h2><h2 id="overview-2">Typed</h2>'),
-    ]);
+    const route = postRoute([richText('rt1', '<h2>Overview</h2>'), richText('rt2', '<h2>Overview</h2><h2 id="overview-2">Typed</h2>')]);
     const { entries, byRendering } = getArticleOutline(route);
     expect(entries.map((entry) => entry.id)).toEqual(['overview', 'overview-3', 'overview-2']);
     expect(byRendering.get('rt2')?.html).toBe('<h2 id="overview-3">Overview</h2><h2 id="overview-2">Typed</h2>');
@@ -134,10 +119,7 @@ describe('getArticleOutline', () => {
   });
 
   it('FAQ: no entry when "Show In Contents" is unchecked; ContentsLevel changes the level', () => {
-    const route = postRoute([
-      faq('hidden', 'Hidden FAQ', false),
-      faq('level3', 'Level three', '1', { ContentsLevel: '3' }),
-    ]);
+    const route = postRoute([faq('hidden', 'Hidden FAQ', false), faq('level3', 'Level three', '1', { ContentsLevel: '3' })]);
     const { entries, byRendering } = getArticleOutline(route);
     expect(entries.map((entry) => [entry.text, entry.level])).toEqual([['Level three', 3]]);
     expect(byRendering.get('hidden')?.entries).toEqual([]);
@@ -157,12 +139,6 @@ describe('getArticleOutline', () => {
   });
 
   it('matches article and dynamic article placeholders only', () => {
-    expect(['article', 'article-{*}', 'article-3', 'articles', 'container-{*}'].map(isArticlePlaceholder)).toEqual([
-      true,
-      true,
-      true,
-      false,
-      false,
-    ]);
+    expect(['article', 'article-{*}', 'article-3', 'articles', 'container-{*}'].map(isArticlePlaceholder)).toEqual([true, true, true, false, false]);
   });
 });

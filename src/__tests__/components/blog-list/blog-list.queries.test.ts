@@ -52,11 +52,10 @@ describe('getBlogIndex', () => {
 
     await getBlogIndex({ site: 's', language: 'de', root: '{B9575255-3FCB-48BA-8743-8CB54187ADAE}' });
 
-    expect(unstable_cache).toHaveBeenCalledWith(
-      expect.any(Function),
-      ['blog-index', 's', 'de', 'b95752553fcb48ba87438cb54187adae'],
-      { revalidate: 3600, tags: [blogIndexTag('s', 'de')] },
-    );
+    expect(unstable_cache).toHaveBeenCalledWith(expect.any(Function), ['blog-index', 's', 'de', 'b95752553fcb48ba87438cb54187adae'], {
+      revalidate: 3600,
+      tags: [blogIndexTag('s', 'de')],
+    });
     expect(getData.mock.calls[0][1]).toEqual({ root: 'b95752553fcb48ba87438cb54187adae', language: 'de' });
   });
 

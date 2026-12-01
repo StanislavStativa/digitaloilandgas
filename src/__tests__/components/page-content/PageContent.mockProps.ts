@@ -94,4 +94,3 @@ export const mockPageContentPropsEmpty = {
   },
   page: mockPage,
 };
-

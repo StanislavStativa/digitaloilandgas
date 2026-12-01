@@ -17,14 +17,9 @@ export const Default = ({ params, page }: ComponentProps) => {
   if (!hasImage && !isEditing) return null;
 
   return (
-    <div
-      id={typeof id === 'string' ? id : undefined}
-      className={cn('component article-hero-image', isEditing && 'is-editing', styles)}
-    >
+    <div id={typeof id === 'string' ? id : undefined} className={cn('component article-hero-image', isEditing && 'is-editing', styles)}>
       <div className="component-content">
-        {isEditing && !hasImage && (
-          <span className="is-empty-hint">Article Hero Image: set the page&apos;s Hero Image field</span>
-        )}
+        {isEditing && !hasImage && <span className="is-empty-hint">Article Hero Image: set the page&apos;s Hero Image field</span>}
         {/* Decorative when the alt text is empty: the H1 below names the post */}
         <ContentSdkImage field={field} alt={field?.value?.alt ?? ''} loading="eager" fetchPriority="high" />
       </div>

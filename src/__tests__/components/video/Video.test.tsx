@@ -227,7 +227,7 @@ describe('Video', () => {
       expect(play).not.toHaveBeenCalled();
       expect(getPoster()).toBeInTheDocument();
       expect(container.querySelector('.component')).toHaveClass('is-editing');
-      expect(screen.getByText(/Video: rig \(plays on the published page\)/)).toBeInTheDocument();
+      expect(screen.getByText('Video: rig')).toBeInTheDocument();
     });
 
     it('hints at missing fields', () => {

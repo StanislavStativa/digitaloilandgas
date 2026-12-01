@@ -1,9 +1,5 @@
 import { NextRequest } from 'next/server';
-import {
-  DEFAULT_LLMS_TXT,
-  LLMS_TXT_CONTENT_TYPE,
-  SiteResolver,
-} from '@sitecore-content-sdk/content/site';
+import { DEFAULT_LLMS_TXT, LLMS_TXT_CONTENT_TYPE, SiteResolver } from '@sitecore-content-sdk/content/site';
 import type { SiteInfo } from '@sitecore-content-sdk/nextjs';
 import sites from '.sitecore/sites.json';
 import client from 'lib/sitecore-client';
@@ -105,9 +101,7 @@ function resolveRelativeUrls(markdown: string, origin: string): string {
 export async function GET(req: NextRequest) {
   try {
     const hostName = requestHostname(req);
-    const sitesNormalized: SiteInfo[] = (
-      sites as { name: string; hostName?: string; language?: string }[]
-    ).map((site) => ({
+    const sitesNormalized: SiteInfo[] = (sites as { name: string; hostName?: string; language?: string }[]).map((site) => ({
       name: site.name,
       hostName: site.hostName ?? '*',
       language: site.language ?? 'en',

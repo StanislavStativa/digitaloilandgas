@@ -14,8 +14,7 @@ jest.mock('lib/dictionary', () => ({
 jest.mock('../../../../.sitecore/component-map', () => ({ __esModule: true, default: {} }));
 jest.mock('@sitecore-content-sdk/nextjs', () => jest.requireActual('../../mocks/contentSdkFields'));
 
-const jsonLd = (container: HTMLElement) =>
-  JSON.parse(container.querySelector('script[type="application/ld+json"]')?.textContent ?? 'null');
+const jsonLd = (container: HTMLElement) => JSON.parse(container.querySelector('script[type="application/ld+json"]')?.textContent ?? 'null');
 
 describe('ArticleHeroImage', () => {
   it("renders the page's Hero Image eagerly, with its alt text and the wrapper id/styles", () => {
@@ -50,9 +49,7 @@ describe('ArticleMeta', () => {
   });
 
   it('leaves out empty parts and the empty Sitecore date on the live site', async () => {
-    await renderMeta(
-      makeArticleProps({ fields: { Author: { value: '' }, 'Publish Date': { value: '0001-01-01T00:00:00Z' } } }),
-    );
+    await renderMeta(makeArticleProps({ fields: { Author: { value: '' }, 'Publish Date': { value: '0001-01-01T00:00:00Z' } } }));
     expect(document.querySelector('.article-meta__line')).toHaveTextContent(/^8 min$/);
   });
 
@@ -104,10 +101,7 @@ describe('ArticleBody', () => {
 });
 
 describe('ArticleContents', () => {
-  const article = [
-    richText('rt1', '<h2>Summary</h2><h3>Detail</h3><h4>Too deep</h4>'),
-    richText('rt2', '<h2>Next steps</h2>'),
-  ];
+  const article = [richText('rt1', '<h2>Summary</h2><h3>Detail</h3><h4>Too deep</h4>'), richText('rt2', '<h2>Next steps</h2>')];
   const renderContents = async (props = makeArticleProps({ article })) => render((await ArticleContents(props)) ?? <></>);
 
   it('renders the article outline as nested links, 3 levels by default', async () => {
@@ -125,10 +119,11 @@ describe('ArticleContents', () => {
 
   it('limits the depth with MaxDepth', async () => {
     await renderContents(makeArticleProps({ article, params: { MaxDepth: '1' } }));
-    expect(within(screen.getByRole('navigation')).getAllByRole('link').map((link) => link.textContent)).toEqual([
-      'Summary',
-      'Next steps',
-    ]);
+    expect(
+      within(screen.getByRole('navigation'))
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['Summary', 'Next steps']);
   });
 
   it('toggles the list on small screens', async () => {

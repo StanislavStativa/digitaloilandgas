@@ -121,4 +121,3 @@ export const mockPromoPropsNoFields = {
   fields: null as unknown as typeof mockPromoPropsDefault.fields,
   page: mockPage,
 };
-

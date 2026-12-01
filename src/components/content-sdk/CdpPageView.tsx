@@ -38,12 +38,7 @@ const CdpPageView = (): JSX.Element => {
     const language = route.itemLanguage || config.defaultLanguage;
     const scope = config.personalize?.scope;
 
-    const pageVariantId = CdpHelper.getPageVariantId(
-      route.itemId,
-      language,
-      context.variantId as string,
-      scope
-    );
+    const pageVariantId = CdpHelper.getPageVariantId(route.itemId, language, context.variantId as string, scope);
     // there can be cases where Events are not initialized which are expected to reject
     pageView({
       channel: 'WEB',

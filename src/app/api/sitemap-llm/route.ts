@@ -41,9 +41,11 @@ function escapeXml(text: string): string {
  * Mirrors the options used by createSitemapRouteHandler.
  */
 function getSitemapOptions(request: NextRequest): SitemapXmlOptions {
-  const sitesNormalized: SiteInfo[] = (sites as { name: string; hostName?: string; language?: string }[]).map(
-    (s) => ({ name: s.name, hostName: s.hostName ?? '*', language: s.language ?? 'en' })
-  );
+  const sitesNormalized: SiteInfo[] = (sites as { name: string; hostName?: string; language?: string }[]).map((s) => ({
+    name: s.name,
+    hostName: s.hostName ?? '*',
+    language: s.language ?? 'en',
+  }));
   const siteResolver = new SiteResolver(sitesNormalized);
   const reqHost = request.headers.get('x-forwarded-host') || request.headers.get('host') || '';
   const forwardedProto = request.headers.get('x-forwarded-proto');
@@ -130,12 +132,14 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
     const pageEntries = urls
       .filter((u) => shouldIncludeUrl(u.loc))
-      .map((u) => `  <url>
+      .map(
+        (u) => `  <url>
     <loc>${escapeXml(u.loc)}</loc>
     <lastmod>${u.lastmod || today}</lastmod>
     <changefreq>${u.changefreq || 'weekly'}</changefreq>
     <priority>${u.priority || '0.5'}</priority>
-  </url>`);
+  </url>`,
+      );
 
     const aiEndpoints = ['/ai/faq.json', '/ai/summary.json', '/ai/service.json'] as const;
     const aiEntries = aiEndpoints.map(
@@ -144,11 +148,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-  </url>`
+  </url>`,
     );
 
-    const entries =
-      pageEntries.length > 0 ? [...pageEntries, ...aiEntries].join('\n') : '';
+    const entries = pageEntries.length > 0 ? [...pageEntries, ...aiEntries].join('\n') : '';
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -162,9 +165,8 @@ ${entries}
       },
     });
   } catch {
-    return new NextResponse(
-      '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>',
-      { headers: { 'Content-Type': 'application/xml; charset=utf-8' } }
-    );
+    return new NextResponse('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', {
+      headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+    });
   }
 }

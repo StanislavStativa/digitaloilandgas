@@ -49,8 +49,7 @@ const writeUrl = (state: UrlState, mode: 'push' | 'replace') => {
 };
 
 /** A left click without modifier keys; anything else (new tab, new window) keeps the link's default behaviour */
-const isPlainClick = (event: MouseEvent) =>
-  event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+const isPlainClick = (event: MouseEvent) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
 /**
  * Client part of the Blog List "Listing" variant: search box, category tabs, card grid and numbered pagination.
@@ -238,12 +237,7 @@ export const BlogListing: FC<BlogListingProps> = ({
           {posts && !isDefaultView ? fillPattern(labels.resultCount, { count: view.total }) : ''}
         </p>
 
-        <div
-          ref={resultsRef}
-          tabIndex={-1}
-          className={cn('blog-listing__results', isPending && 'is-loading')}
-          aria-busy={isPending || undefined}
-        >
+        <div ref={resultsRef} tabIndex={-1} className={cn('blog-listing__results', isPending && 'is-loading')} aria-busy={isPending || undefined}>
           {view.items.length > 0 ? (
             <ul className="blog-list" role="list">
               {view.items.map((post) => (

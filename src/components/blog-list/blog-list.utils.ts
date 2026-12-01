@@ -65,8 +65,7 @@ export const sortByDateDesc = (posts: BlogPostTeaser[]): BlogPostTeaser[] =>
     .map(({ post }) => post);
 
 /** First `count` posts; a missing, zero or negative count means all */
-export const latest = (posts: BlogPostTeaser[], count?: number): BlogPostTeaser[] =>
-  count && count > 0 ? posts.slice(0, count) : posts;
+export const latest = (posts: BlogPostTeaser[], count?: number): BlogPostTeaser[] => (count && count > 0 ? posts.slice(0, count) : posts);
 
 export interface BlogPostFilter {
   /** Category IDs in any format; a post matches if it has any of them */
@@ -82,9 +81,7 @@ export const filterPosts = (posts: BlogPostTeaser[], { categoryIds, query }: Blo
   return posts.filter((post) => {
     if (ids.size && !post.categories.some((category) => ids.has(category.id))) return false;
     if (!needle) return true;
-    return [post.title, post.summary, ...post.categories.map((category) => category.title)].some((text) =>
-      text.toLocaleLowerCase().includes(needle),
-    );
+    return [post.title, post.summary, ...post.categories.map((category) => category.title)].some((text) => text.toLocaleLowerCase().includes(needle));
   });
 };
 

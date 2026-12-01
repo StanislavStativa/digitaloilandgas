@@ -112,22 +112,30 @@ describe('BlogListing', () => {
   it('leaves modified clicks (new tab) to the browser', () => {
     render(<BlogListing {...makeProps()} />);
     const event = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+    // window is the last stop of the bubbling click: record what the component did, then cancel
+    // the browser navigation ourselves, since jsdom cannot navigate ("Not implemented: navigation")
+    let preventedByComponent: boolean | undefined;
+    const recordAndStop = (e: Event) => {
+      preventedByComponent = e.defaultPrevented;
+      e.preventDefault();
+    };
+    window.addEventListener('click', recordAndStop);
 
     tab('Business').dispatchEvent(event);
+    window.removeEventListener('click', recordAndStop);
 
-    expect(event.defaultPrevented).toBe(false);
+    expect(preventedByComponent).toBe(false);
     expect(window.location.search).toBe('');
   });
 
   it('pages with numbers and the next / previous links', async () => {
     render(<BlogListing {...makeProps({ posts: POSTS, indexUrl: undefined })} />);
 
-    expect(within(pagination()).getAllByRole('link').map((link) => link.getAttribute('aria-label'))).toEqual([
-      'Page 1',
-      'Page 2',
-      'Page 3',
-      'Next page',
-    ]);
+    expect(
+      within(pagination())
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('aria-label')),
+    ).toEqual(['Page 1', 'Page 2', 'Page 3', 'Next page']);
 
     fireEvent.click(within(pagination()).getByRole('link', { name: 'Next page' }));
     expect(window.location.search).toBe('?page=2');

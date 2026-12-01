@@ -2,12 +2,7 @@ import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import { Default as RichText } from '../../../components/rich-text/RichText';
 import { mockPage } from '../../mocks/mockPage';
-import {
-  mockRichTextProps,
-  mockRichTextPropsSimple,
-  mockRichTextPropsEmpty,
-  mockRichTextPropsNoFields,
-} from './RichText.mockProps';
+import { mockRichTextProps, mockRichTextPropsSimple, mockRichTextPropsEmpty, mockRichTextPropsNoFields } from './RichText.mockProps';
 
 const getRichTextComponent = () => document.querySelector('.rich-text');
 

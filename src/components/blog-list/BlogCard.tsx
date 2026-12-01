@@ -50,12 +50,7 @@ export const BlogCard: FC<BlogCardProps> = ({ post, locale, labels }) => {
       {content}
     </NextLink>
   ) : (
-    <a
-      href={post.href}
-      className="blog-card"
-      target={post.target}
-      rel={post.target === '_blank' ? 'noopener noreferrer' : undefined}
-    >
+    <a href={post.href} className="blog-card" target={post.target} rel={post.target === '_blank' ? 'noopener noreferrer' : undefined}>
       {content}
     </a>
   );

@@ -9,12 +9,7 @@ import { IMAGE_SLIDER_AUTOPLAY_INTERVAL, ImageSliderCarouselProps, ImageSliderSl
 
 // Local (unexported) parts: exported ones would be registered as Sitecore components by the map generator
 
-const SliderArrows: FC<{ current: number; count: number; onPrev: () => void; onNext: () => void }> = ({
-  current,
-  count,
-  onPrev,
-  onNext,
-}) => (
+const SliderArrows: FC<{ current: number; count: number; onPrev: () => void; onNext: () => void }> = ({ current, count, onPrev, onNext }) => (
   <>
     <button
       type="button"
@@ -37,11 +32,7 @@ const SliderArrows: FC<{ current: number; count: number; onPrev: () => void; onN
   </>
 );
 
-const SliderDots: FC<{ slides: ImageSliderSlide[]; current: number; onSelect: (index: number) => void }> = ({
-  slides,
-  current,
-  onSelect,
-}) => (
+const SliderDots: FC<{ slides: ImageSliderSlide[]; current: number; onSelect: (index: number) => void }> = ({ slides, current, onSelect }) => (
   <div className="image-slider__dots" role="group" aria-label="Choose slide">
     {slides.map((slide, i) => (
       <button
@@ -93,21 +84,9 @@ export const ImageSliderCarousel: FC<ImageSliderCarouselProps> = ({ slides, show
   };
 
   return (
-    <div
-      ref={rootRef}
-      className="image-slider"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Image slider"
-      onKeyDown={handleKeyDown}
-    >
+    <div ref={rootRef} className="image-slider" role="region" aria-roledescription="carousel" aria-label="Image slider" onKeyDown={handleKeyDown}>
       <div className="image-slider__stage">
-        <div
-          ref={viewportRef}
-          className="image-slider__viewport"
-          aria-live={isAutoplayRunning ? 'off' : 'polite'}
-          {...swipeHandlers}
-        >
+        <div ref={viewportRef} className="image-slider__viewport" aria-live={isAutoplayRunning ? 'off' : 'polite'} {...swipeHandlers}>
           <div ref={trackRef} className="image-slider__track" style={{ transform: `translate3d(${-current * 100}%, 0, 0)` }}>
             {slides.map((slide, i) => (
               <div

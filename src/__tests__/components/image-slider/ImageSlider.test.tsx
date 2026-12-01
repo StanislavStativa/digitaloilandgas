@@ -25,7 +25,7 @@ if (typeof window.PointerEvent === 'undefined') {
   window.PointerEvent = PointerEventPolyfill as unknown as typeof PointerEvent;
 }
 
-const getTrack =(container: HTMLElement) => container.querySelector('.image-slider__track') as HTMLElement;
+const getTrack = (container: HTMLElement) => container.querySelector('.image-slider__track') as HTMLElement;
 const translateFor = (index: number) => `translate3d(${-index * 100}%, 0, 0)`;
 const getDots = () => screen.getAllByRole('button', { name: /Go to slide/ });
 const activeDotIndex = () => getDots().findIndex((dot) => dot.getAttribute('aria-current') === 'true');
@@ -320,7 +320,7 @@ describe('ImageSlider', () => {
       <>
         <ImageSlider {...makeProps({ id: 'a' })} />
         <ImageSlider {...makeProps({ id: 'b' })} />
-      </>
+      </>,
     );
     const [first, second] = screen.getAllByRole('region', { name: 'Image slider' });
 

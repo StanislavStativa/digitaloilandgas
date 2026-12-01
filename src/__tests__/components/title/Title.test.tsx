@@ -71,10 +71,10 @@ describe('Title Component Edge Cases should', () => {
     const container = getTitleElement('Test Title from Datasource');
     expect(container).toBeInTheDocument();
     expect(container).toHaveClass('component', 'title');
-    
+
     const contentDiv = container?.querySelector('.component-content');
     expect(contentDiv).toBeInTheDocument();
-    
+
     const fieldTitle = contentDiv?.querySelector('.field-title');
     expect(fieldTitle).toBeInTheDocument();
   });
@@ -84,7 +84,7 @@ describe('Title Component Edge Cases should', () => {
       ...mockTitleProps,
       params: {} as typeof mockTitleProps.params,
     };
-    
+
     render(<Title {...propsWithoutParams} />);
     expect(screen.getByText('Test Title from Datasource')).toBeInTheDocument();
   });
@@ -94,7 +94,7 @@ describe('Title Component Edge Cases should', () => {
       ...mockTitleProps,
       fields: null as unknown as typeof mockTitleProps.fields,
     };
-    
+
     render(<Title {...propsWithNullFields} />);
     const component = document.querySelector('.component.title');
     expect(component).toBeInTheDocument();
@@ -105,7 +105,7 @@ describe('Title Component Edge Cases should', () => {
       ...mockTitleProps,
       fields: undefined as unknown as typeof mockTitleProps.fields,
     };
-    
+
     render(<Title {...propsWithUndefinedFields} />);
     const component = document.querySelector('.component.title');
     expect(component).toBeInTheDocument();
@@ -118,7 +118,7 @@ describe('Title Component Edge Cases should', () => {
         styles: 'test-styles',
       } as typeof mockTitleProps.params,
     };
-    
+
     render(<Title {...propsWithoutId} />);
     expect(screen.getByText('Test Title from Datasource')).toBeInTheDocument();
   });

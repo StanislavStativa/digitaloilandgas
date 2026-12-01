@@ -56,8 +56,7 @@ const loadIndex = async ({ rendering, page }: BlogListProps) => {
   const site = page?.siteName;
   const locale = page?.locale ?? 'en';
 
-  const index: BlogIndex =
-    root && site ? await getBlogIndex({ site, language: locale, root, cached: isLive }) : { posts: [] };
+  const index: BlogIndex = root && site ? await getBlogIndex({ site, language: locale, root, cached: isLive }) : { posts: [] };
 
   return { isEditing, isLive, root, site, locale, index };
 };
@@ -187,12 +186,7 @@ export const Listing = async ({ params, rendering, page }: BlogListProps) => {
           posts={indexUrl ? undefined : index.posts}
         >
           <div className="blog-listing__sidebar-content">
-            <AppPlaceholder
-              name={`blog-list-sidebar-${DynamicPlaceholderId ?? '1'}`}
-              rendering={rendering}
-              page={page}
-              componentMap={componentMap}
-            />
+            <AppPlaceholder name={`blog-list-sidebar-${DynamicPlaceholderId ?? '1'}`} rendering={rendering} page={page} componentMap={componentMap} />
           </div>
         </BlogListing>
       </div>

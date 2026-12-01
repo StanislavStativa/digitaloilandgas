@@ -1,8 +1,5 @@
 import React, { JSX } from 'react';
-import {
-  NextImage as ContentSdkImage,
-  RichText as ContentSdkRichText,
-} from '@sitecore-content-sdk/nextjs';
+import { NextImage as ContentSdkImage, RichText as ContentSdkRichText } from '@sitecore-content-sdk/nextjs';
 import { CompatibleLink } from 'components/content-sdk/CompatibleLink';
 import StructuredData from 'components/structured-data/StructuredData';
 import { getFieldValue } from 'lib/component-props';
@@ -17,12 +14,7 @@ interface PromoWrapperProps {
 
 // Module level: a wrapper defined inside PromoContent would remount the whole promo on every render
 const Wrapper = ({ styles, id, children }: PromoWrapperProps): JSX.Element => (
-  <article
-    className={`component promo ${styles}`}
-    id={id}
-    itemScope
-    itemType="https://schema.org/Product"
-  >
+  <article className={`component promo ${styles}`} id={id} itemScope itemType="https://schema.org/Product">
     <div className="component-content">{children}</div>
   </article>
 );
@@ -55,9 +47,7 @@ const PromoContent = (props: PromoContentProps): JSX.Element => {
         <StructuredData
           id={`jsonld-product-${id ?? 'promo'}`}
           data={buildProductJsonLd({
-            name:
-              promoLinkField?.value?.title ||
-              (promoTextField?.value ? String(promoTextField.value) : undefined),
+            name: promoLinkField?.value?.title || (promoTextField?.value ? String(promoTextField.value) : undefined),
             descriptionHtml: promoTextField?.value ? String(promoTextField.value) : undefined,
             url: promoLinkField?.value?.href,
             image: promoIconField?.value?.src,
@@ -78,9 +68,7 @@ export const Default = (props: PromoProps): JSX.Element => {
         <div className="field-promotext">
           <ContentSdkRichText field={promoTextField} />
         </div>
-        <div className="field-promolink">
-          {promoLinkField ? <CompatibleLink field={promoLinkField} /> : null}
-        </div>
+        <div className="field-promolink">{promoLinkField ? <CompatibleLink field={promoLinkField} /> : null}</div>
       </>
     );
   };

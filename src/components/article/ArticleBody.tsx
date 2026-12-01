@@ -5,17 +5,7 @@ import { getArticleOutline } from 'lib/article-outline';
 import { ComponentProps } from 'lib/component-props';
 import { cn, getBaseUrl } from 'lib/utils';
 import { buildBlogPostingJsonLd, ORGANIZATION_NAME } from 'src/lib/structured-data/schema';
-import {
-  ARTICLE_FIELDS,
-  countWords,
-  getRoute,
-  imageSrc,
-  routeField,
-  splitKeywords,
-  stripTags,
-  textValue,
-  toIsoDate,
-} from './article.utils';
+import { ARTICLE_FIELDS, countWords, getRoute, imageSrc, routeField, splitKeywords, stripTags, textValue, toIsoDate } from './article.utils';
 
 type ArticleBodyProps = ComponentProps & {
   params: ComponentProps['params'] & { DynamicPlaceholderId?: string };
@@ -46,9 +36,7 @@ export const Default = ({ params, rendering, page }: ArticleBodyProps) => {
       url: itemPath ? `${baseUrl}${itemPath}` : undefined,
       headline: textValue(routeField<Field<string>>(route, ARTICLE_FIELDS.title)) || undefined,
       description: description || undefined,
-      image:
-        imageSrc(routeField<ImageField>(route, ARTICLE_FIELDS.heroImage)) ??
-        imageSrc(routeField<ImageField>(route, ARTICLE_FIELDS.teaserImage)),
+      image: imageSrc(routeField<ImageField>(route, ARTICLE_FIELDS.heroImage)) ?? imageSrc(routeField<ImageField>(route, ARTICLE_FIELDS.teaserImage)),
       datePublished,
       // Item's last update (layout data `updated`), never before the publish date
       dateModified: [toIsoDate((route as { updated?: string }).updated), datePublished]
@@ -67,12 +55,7 @@ export const Default = ({ params, rendering, page }: ArticleBodyProps) => {
     <div id={typeof id === 'string' ? id : undefined} className={cn('component article-body', isEditing && 'is-editing', styles)}>
       <div className="component-content">
         <article className="article-body__content">
-          <AppPlaceholder
-            name={`article-${DynamicPlaceholderId ?? '1'}`}
-            rendering={rendering}
-            page={page}
-            componentMap={componentMap}
-          />
+          <AppPlaceholder name={`article-${DynamicPlaceholderId ?? '1'}`} rendering={rendering} page={page} componentMap={componentMap} />
         </article>
       </div>
       {jsonLd && <StructuredData id="jsonld-blog-posting" data={jsonLd} />}

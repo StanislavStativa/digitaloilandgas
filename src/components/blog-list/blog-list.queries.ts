@@ -180,7 +180,10 @@ export interface BlogIndexRequest {
 }
 
 const sign = (key: string, { site, locale, root }: BlogIndexRequest): string =>
-  createHmac('sha256', key).update(`blog-index\n${site}\n${locale}\n${normalizeId(root)}`).digest('base64url').slice(0, 32);
+  createHmac('sha256', key)
+    .update(`blog-index\n${site}\n${locale}\n${normalizeId(root)}`)
+    .digest('base64url')
+    .slice(0, 32);
 
 /** Signed endpoint URL for the browser, or undefined when no key is configured (the caller then inlines the posts) */
 export const getBlogIndexUrl = (request: BlogIndexRequest): string | undefined => {

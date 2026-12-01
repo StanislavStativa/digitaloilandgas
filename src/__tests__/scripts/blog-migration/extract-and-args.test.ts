@@ -7,9 +7,7 @@ import type { SourceArticle } from '../../../../scripts/blog-migration/types';
 /** Builds a page the way Next.js streams RSC data: the payload split over several push calls */
 const page = (payload: string) => {
   const half = Math.floor(payload.length / 2);
-  return [payload.slice(0, half), payload.slice(half)]
-    .map((chunk) => `<script>self.__next_f.push([1,${JSON.stringify(chunk)}])</script>`)
-    .join('\n');
+  return [payload.slice(0, half), payload.slice(half)].map((chunk) => `<script>self.__next_f.push([1,${JSON.stringify(chunk)}])</script>`).join('\n');
 };
 
 const article = (slug: string): SourceArticle => ({
@@ -41,11 +39,7 @@ describe('extractArticles', () => {
 
   it('validates required fields', () => {
     expect(validateArticle(article('ok'))).toEqual([]);
-    expect(validateArticle({ ...article('Bad Slug'), title: '', category: null })).toEqual([
-      'invalid slug "Bad Slug"',
-      'no title',
-      'no category',
-    ]);
+    expect(validateArticle({ ...article('Bad Slug'), title: '', category: null })).toEqual(['invalid slug "Bad Slug"', 'no title', 'no category']);
   });
 });
 

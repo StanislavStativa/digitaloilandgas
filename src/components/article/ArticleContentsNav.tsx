@@ -55,11 +55,7 @@ export const ArticleContentsNav = ({ label, tree }: ArticleContentsNavProps) => 
     <ul className={depth ? 'article-contents__sublist' : 'article-contents__list'} role="list">
       {nodes.map((node) => (
         <li key={node.id}>
-          <a
-            href={`#${encodeURIComponent(node.id)}`}
-            className="article-contents__link"
-            aria-current={node.id === activeId ? 'location' : undefined}
-          >
+          <a href={`#${encodeURIComponent(node.id)}`} className="article-contents__link" aria-current={node.id === activeId ? 'location' : undefined}>
             {node.text}
           </a>
           {node.children.length > 0 && renderList(node.children, depth + 1)}

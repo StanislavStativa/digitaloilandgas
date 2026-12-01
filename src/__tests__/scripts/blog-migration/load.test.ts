@@ -1,18 +1,16 @@
 /** @jest-environment node */
 import { gqlLiteral, type AuthoringClient, type ItemInfo } from '../../../../scripts/blog-migration/load/client';
-import {
-  imageValue,
-  internalLink,
-  isLinkable,
-  mediaLink,
-  replaceAssetUrls,
-  replaceSiteLinks,
-} from '../../../../scripts/blog-migration/load/content';
+import { imageValue, internalLink, isLinkable, mediaLink, replaceAssetUrls, replaceSiteLinks } from '../../../../scripts/blog-migration/load/content';
 import { buildPostLayout, findArticleEntries, isInPlaceholder } from '../../../../scripts/blog-migration/load/layout';
 import type { LoadState, ItemState } from '../../../../scripts/blog-migration/load/state';
 import { ItemWriter, planFieldWrites } from '../../../../scripts/blog-migration/load/writer';
 import { bracedId, deterministicId, shortId, slugify } from '../../../../scripts/blog-migration/lib/ids';
 import type { AssetRef, LinkRef } from '../../../../scripts/blog-migration/types';
+
+// The CLI logger prints progress to the console; keep the test output clean
+jest.mock('../../../../scripts/blog-migration/lib/log', () => ({
+  log: { step: jest.fn(), info: jest.fn(), ok: jest.fn(), change: jest.fn(), skip: jest.fn(), warn: jest.fn(), error: jest.fn() },
+}));
 
 const RT = '{11111111-1111-1111-1111-111111111111}';
 const FAQ = '{22222222-2222-2222-2222-222222222222}';
@@ -76,9 +74,7 @@ describe('field values', () => {
   });
 
   it('serializes GraphQL literals', () => {
-    expect(gqlLiteral({ name: 'a "b"', n: 1, list: [{ x: true }], skip: undefined })).toBe(
-      '{ name: "a \\"b\\"", n: 1, list: [{ x: true }] }',
-    );
+    expect(gqlLiteral({ name: 'a "b"', n: 1, list: [{ x: true }], skip: undefined })).toBe('{ name: "a \\"b\\"", n: 1, list: [{ x: true }] }');
   });
 });
 

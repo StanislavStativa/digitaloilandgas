@@ -13,8 +13,8 @@ import { routing } from './i18n/routing';
 import client from './lib/sitecore-client';
 
 const preview = new PreviewProxy({
-    client,
-    ...scConfig.api.edge,
+  client,
+  ...scConfig.api.edge,
 });
 
 const locale = new LocaleProxy({
@@ -89,8 +89,5 @@ export const config = {
    * 5. /healthz (Health check)
    * 7. all root files inside /public
    */
-  matcher: [
-    '/',
-    '/((?!api/|\\.well-known/|sitemap|robots|llms|_next/|healthz|sitecore/api/|-/|favicon.ico|sc_logo.svg|ai/).*)',
-  ],
+  matcher: ['/', '/((?!api/|\\.well-known/|sitemap|robots|llms|_next/|healthz|sitecore/api/|-/|favicon.ico|sc_logo.svg|ai/).*)'],
 };

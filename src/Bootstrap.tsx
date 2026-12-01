@@ -5,13 +5,7 @@ import { eventsPlugin } from '@sitecore-content-sdk/events';
 import { analyticsBrowserAdapter, analyticsPlugin } from '@sitecore-content-sdk/analytics-core';
 import config from 'sitecore.config';
 
-const Bootstrap = ({
-  siteName,
-  isPreviewMode,
-}: {
-  siteName: string;
-  isPreviewMode: boolean;
-}): JSX.Element | null => {
+const Bootstrap = ({ siteName, isPreviewMode }: { siteName: string; isPreviewMode: boolean }): JSX.Element | null => {
   useEffect(() => {
     if (process.env.NODE_ENV === 'development') {
       console.debug('Browser Events SDK is not initialized in development environment');

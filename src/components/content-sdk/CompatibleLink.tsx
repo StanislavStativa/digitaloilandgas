@@ -11,25 +11,13 @@ type CompatibleLinkProps = React.ComponentProps<typeof ContentSdkLink> & {
 };
 
 export const CompatibleLink = forwardRef<HTMLAnchorElement, CompatibleLinkProps>((props, ref) => {
-  const {
-    field,
-    editable = true,
-    children,
-    internalLinkMatcher = /^\//,
-    showLinkTextWithChildrenPresent,
-    ...rest
-  } = props;
+  const { field, editable = true, children, internalLinkMatcher = /^\//, showLinkTextWithChildrenPresent, ...rest } = props;
 
-  if (
-    !field ||
-    (!(field as { value?: unknown }).value && !(field as { href?: unknown }).href && !field.metadata)
-  ) {
+  if (!field || (!(field as { value?: unknown }).value && !(field as { href?: unknown }).href && !field.metadata)) {
     return null;
   }
 
-  const value = ('href' in field
-    ? field
-    : (field as { value?: Record<string, unknown> }).value) as Record<string, unknown> | undefined;
+  const value = ('href' in field ? field : (field as { value?: Record<string, unknown> }).value) as Record<string, unknown> | undefined;
   const { href, querystring, anchor } = value || {};
   const isEditing = editable && !!field.metadata;
 
@@ -38,18 +26,8 @@ export const CompatibleLink = forwardRef<HTMLAnchorElement, CompatibleLinkProps>
     const text = showLinkTextWithChildrenPresent || !children ? displayText : null;
     const isMatching = internalLinkMatcher.test(href);
     const isFileUrl = FILE_EXTENSION_MATCHER.test(href);
-    const normalizedQuery =
-      typeof querystring === 'string' && querystring
-        ? querystring.startsWith('?')
-          ? querystring
-          : `?${querystring}`
-        : '';
-    const normalizedHash =
-      typeof anchor === 'string' && anchor
-        ? anchor.startsWith('#')
-          ? anchor
-          : `#${anchor}`
-        : '';
+    const normalizedQuery = typeof querystring === 'string' && querystring ? (querystring.startsWith('?') ? querystring : `?${querystring}`) : '';
+    const normalizedHash = typeof anchor === 'string' && anchor ? (anchor.startsWith('#') ? anchor : `#${anchor}`) : '';
     const nextHref = `${href}${normalizedQuery}${normalizedHash}`;
 
     if (isMatching && !isFileUrl) {
@@ -59,13 +37,7 @@ export const CompatibleLink = forwardRef<HTMLAnchorElement, CompatibleLinkProps>
           key="link"
           title={typeof value?.title === 'string' ? value.title : undefined}
           target={typeof value?.target === 'string' ? value.target : undefined}
-          className={
-            typeof value?.class === 'string'
-              ? value.class
-              : typeof value?.className === 'string'
-                ? value.className
-                : undefined
-          }
+          className={typeof value?.class === 'string' ? value.class : typeof value?.className === 'string' ? value.className : undefined}
           ref={ref}
           {...rest}
         >

@@ -8,10 +8,7 @@ import { getTranslations } from 'next-intl/server';
  * the dictionary can't be loaded, so a missing item never shows a raw key on the live site.
  * Dictionary keys must not contain "." (next-intl reads dots as nesting).
  */
-export const getDictionaryLabels = async <K extends string>(
-  site: string | undefined,
-  defaults: Record<K, string>,
-): Promise<Record<K, string>> => {
+export const getDictionaryLabels = async <K extends string>(site: string | undefined, defaults: Record<K, string>): Promise<Record<K, string>> => {
   if (!site) return { ...defaults };
 
   try {

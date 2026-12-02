@@ -31,6 +31,8 @@
 .person-card {
   --person-card-bg: #ebe6e6;
   --person-card-ink: #2f2828;
+  /* Muted text on the card background; the site's main color (#756b6b) only gives 4.2:1 here, WCAG AA needs 4.5:1 */
+  --person-card-muted: #6b6161;
 
   @apply @container/person-card m-0 flex min-w-0 flex-col rounded-xl bg-(--person-card-bg) p-5 wrap-break-word;
 }
@@ -88,7 +90,7 @@
 }
 
 .person-card .person-card__description {
-  @apply mt-5 font-lato leading-[1.5] text-main-color;
+  @apply mt-5 font-lato leading-[1.5] text-(--person-card-muted);
 
   p {
     @apply my-0;

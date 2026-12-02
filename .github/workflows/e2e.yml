@@ -1,0 +1,106 @@
+name: E2E
+
+# Playwright tests (e2e/).
+# - Every pull request: `npm run test:pr`, the code checks only (templates, components, navigation
+#   behaviour) on a fresh build of the branch. Tests tagged @content depend on what authors publish,
+#   so a broken blog post never blocks a code change.
+# - Every night (and on demand): `npm run test:all` against the deployed site: every page, every
+#   link (@content) and the audit (SEO, accessibility, external links).
+on:
+  pull_request:
+  schedule:
+    # 02:00 UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Site to test (default: repository variable E2E_BASE_URL)'
+        required: false
+
+concurrency:
+  group: e2e-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 26
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  build-and-test:
+    name: E2E (code checks, this branch)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SITECORE_EDGE_CONTEXT_ID: ${{ secrets.SITECORE_EDGE_CONTEXT_ID }}
+      NEXT_PUBLIC_SITECORE_EDGE_CONTEXT_ID: ${{ secrets.NEXT_PUBLIC_SITECORE_EDGE_CONTEXT_ID }}
+      SITECORE_EDITING_SECRET: ${{ secrets.SITECORE_EDITING_SECRET }}
+      NEXT_PUBLIC_DEFAULT_SITE_NAME: ${{ vars.NEXT_PUBLIC_DEFAULT_SITE_NAME }}
+      BASE_URL: http://localhost:3000
+      E2E_START_SERVER: 'true'
+      E2E_IGNORE_ERRORS: ${{ vars.E2E_IGNORE_ERRORS }}
+      E2E_EXCLUDE_PATHS: ${{ vars.E2E_EXCLUDE_PATHS }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            e2e/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm ci
+        working-directory: e2e
+      - run: npx playwright install --with-deps chromium
+        working-directory: e2e
+      - run: npm run test:pr
+        working-directory: e2e
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-pr
+          path: e2e/playwright-report/
+          retention-days: 14
+
+  deployed:
+    name: E2E (everything + content, deployed site)
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    # Every page twice (desktop, phone), every link, then axe and SEO on every page again
+    timeout-minutes: 60
+    env:
+      BASE_URL: ${{ inputs.base_url || vars.E2E_BASE_URL }}
+      E2E_PRODUCTION: ${{ vars.E2E_PRODUCTION }}
+      BASIC_AUTH_USER: ${{ secrets.E2E_BASIC_AUTH_USER }}
+      BASIC_AUTH_PASSWORD: ${{ secrets.E2E_BASIC_AUTH_PASSWORD }}
+      E2E_EXTRA_HTTP_HEADERS: ${{ secrets.E2E_EXTRA_HTTP_HEADERS }}
+      E2E_IGNORE_ERRORS: ${{ vars.E2E_IGNORE_ERRORS }}
+      E2E_EXCLUDE_PATHS: ${{ vars.E2E_EXCLUDE_PATHS }}
+    steps:
+      - name: Check the site URL
+        run: |
+          if [ -z "$BASE_URL" ]; then echo "::error::Set the repository variable E2E_BASE_URL (or pass base_url)"; exit 1; fi
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - run: npm ci
+        working-directory: e2e
+      - run: npx playwright install --with-deps chromium
+        working-directory: e2e
+      # One run, one HTML report: desktop + mobile (with @content) + audit
+      - run: npm run test:all
+        working-directory: e2e
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-deployed
+          path: e2e/playwright-report/
+          retention-days: 14

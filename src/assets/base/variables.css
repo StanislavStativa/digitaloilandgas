@@ -36,6 +36,8 @@
   --color-btn-green: #92be43;
   --color-btn-red-active: #c34e30;
   --color-btn-red: #bc4526;
+  /* Primary (CTA) button: white text on it needs 4.5:1 contrast (WCAG AA); the brand red #ff2b1e only gives 3.7:1 */
+  --color-btn-primary: #de232f;
   /* //other */
   --color-promo-bg-hero: rgba(0, 0, 0, 0.5);
   --color-menu-hover-color: #1b809e;

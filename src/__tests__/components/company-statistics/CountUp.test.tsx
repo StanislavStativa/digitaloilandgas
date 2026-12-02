@@ -48,6 +48,8 @@ describe('CountUp', () => {
     reducedMotion = true;
     const { container } = render(<CountUp end={1234.5} decimals={1} />);
     expect(value(container)).toBe('1,234.5');
-    expect(container.querySelector('.count-up')).toHaveAttribute('aria-label', '1,234.5');
+    expect(container.querySelector('.count-up')).not.toHaveAttribute('aria-label');
+    expect(container.querySelector('.count-up__sr')).toHaveTextContent('1,234.5');
+    expect(container.querySelector('.count-up__sr')).not.toHaveAttribute('aria-hidden');
   });
 });

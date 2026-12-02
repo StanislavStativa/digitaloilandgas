@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState, JSX } from 'react';
+import React, { useEffect, useId, useRef, useState, JSX } from 'react';
 import { usePathname } from 'next/navigation';
 import { LinkField, Text, useSitecore, FieldMetadata } from '@sitecore-content-sdk/nextjs';
 import { CompatibleLink } from 'components/content-sdk/CompatibleLink';
@@ -55,7 +55,26 @@ const isCtaItem = (fields: Fields): boolean =>
 
 const NavigationListItem: React.FC<NavigationListItemProps> = ({ fields, handleClick, relativeLevel }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const submenuId = useId();
+  const itemRef = useRef<HTMLLIElement>(null);
   const { page } = useSitecore();
+
+  // An opened submenu closes on a click outside the item or on Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!itemRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen]);
   // Not usePathname(): the proxy rewrites the URL to /[site]/[locale]/..., so the server and the browser
   // can see different paths (hydration mismatch). The route's item path is identical on both sides.
   const currentPath = page.layout.sitecore.context.itemPath ?? '';
@@ -83,6 +102,16 @@ const NavigationListItem: React.FC<NavigationListItemProps> = ({ fields, handleC
 
   const toggle = () => setIsOpen((prev) => !prev);
 
+  // A top-level item with a submenu is a section heading, not a page link: the whole title opens the submenu.
+  // In the editor it stays a link, so authors can still edit the title in place.
+  const isSectionToggle = relativeLevel === 1 && hasChildren && !page.mode.isEditing;
+
+  // Following a submenu link closes this submenu, so it does not stay open on the next page
+  const onChildClick = (event: React.MouseEvent<HTMLElement>) => {
+    setIsOpen(false);
+    handleClick(event);
+  };
+
   const onLinkClick = (event: React.MouseEvent<HTMLElement>) => {
     // On mobile, a parent item expands/collapses its submenu instead of navigating.
     if (hasChildren && typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches) {
@@ -94,32 +123,42 @@ const NavigationListItem: React.FC<NavigationListItemProps> = ({ fields, handleC
   };
 
   return (
-    <li className={classNames} key={fields.Id}>
+    <li className={classNames} key={fields.Id} ref={itemRef}>
       <div className="navigation-title">
-        <CompatibleLink
-          field={getLinkField(fields)}
-          editable={page.mode.isEditing}
-          onClick={onLinkClick}
-          aria-current={isCurrent && !hasChildren ? 'page' : undefined}
-        >
-          {getTextContent(fields)}
-        </CompatibleLink>
-        {hasChildren && (
-          <button
-            type="button"
-            className="navigation-toggle"
-            aria-expanded={isOpen}
-            aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${getTitleString(fields)}`}
-            onClick={toggle}
-          >
+        {isSectionToggle ? (
+          <button type="button" className="navigation-section" aria-expanded={isOpen} aria-controls={submenuId} onClick={toggle}>
+            <span>{getTextContent(fields)}</span>
             <ChevronDownIcon className="navigation-chevron" />
           </button>
+        ) : (
+          <>
+            <CompatibleLink
+              field={getLinkField(fields)}
+              editable={page.mode.isEditing}
+              onClick={onLinkClick}
+              aria-current={isCurrent && !hasChildren ? 'page' : undefined}
+            >
+              {getTextContent(fields)}
+            </CompatibleLink>
+            {hasChildren && (
+              <button
+                type="button"
+                className="navigation-toggle"
+                aria-expanded={isOpen}
+                aria-controls={submenuId}
+                aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${getTitleString(fields)}`}
+                onClick={toggle}
+              >
+                <ChevronDownIcon className="navigation-chevron" />
+              </button>
+            )}
+          </>
         )}
       </div>
       {hasChildren && (
-        <ul className="navigation-submenu">
+        <ul className="navigation-submenu" id={submenuId}>
           {children.map((child, index) => (
-            <NavigationListItem key={`${index}-${child.Id}`} fields={child} handleClick={handleClick} relativeLevel={relativeLevel + 1} />
+            <NavigationListItem key={`${index}-${child.Id}`} fields={child} handleClick={onChildClick} relativeLevel={relativeLevel + 1} />
           ))}
         </ul>
       )}

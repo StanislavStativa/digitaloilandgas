@@ -65,7 +65,9 @@ export const CountUp: FC<CountUpProps> = ({ end, decimals, duration = 2000 }) =>
   }, [end, decimals, duration]);
 
   return (
-    <span ref={ref} className="count-up" aria-label={final}>
+    <span ref={ref} className="count-up">
+      {/* Screen readers get the final value once, not every animation frame (aria-label is not allowed on a plain span) */}
+      <span className="count-up__sr">{final}</span>
       <span className="count-up__placeholder" aria-hidden="true">
         {final}
       </span>

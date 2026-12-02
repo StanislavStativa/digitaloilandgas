@@ -1,0 +1,25 @@
+{
+  "name": "digitaloilandgas-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright end-to-end tests for the Digital Oil & Gas site (rendering host in the parent folder)",
+  "scripts": {
+    "test": "playwright test --project=desktop --project=mobile",
+    "test:pr": "playwright test --project=desktop --project=mobile --grep-invert @content",
+    "test:desktop": "playwright test --project=desktop",
+    "test:mobile": "playwright test --project=mobile",
+    "test:audit": "playwright test --project=audit",
+    "test:all": "playwright test",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "install:browsers": "playwright install chromium",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.4",
+    "dotenv": "^18.0.10",
+    "typescript": "^5.8.3"
+  }
+}

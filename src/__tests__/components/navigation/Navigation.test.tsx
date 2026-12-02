@@ -90,7 +90,15 @@ describe('Navigation Component should', () => {
   it('render links with correct href attributes', async () => {
     await renderNavigation(mockNavigationProps);
     expect(screen.getByText('Home').closest('a')).toHaveAttribute('href', '/');
-    expect(screen.getByText('About').closest('a')).toHaveAttribute('href', '/about');
+    expect(screen.getByText('Team').closest('a')).toHaveAttribute('href', '/about/team');
+  });
+
+  it('render a top-level item with a submenu as a button, not a link', async () => {
+    await renderNavigation(mockNavigationProps);
+    const about = screen.getByRole('button', { name: /About/ });
+    expect(about).toHaveClass('navigation-section');
+    expect(about.closest('li')?.querySelector(':scope > .navigation-title a')).toBeNull();
+    expect(about).toHaveAttribute('aria-controls', about.closest('li')?.querySelector('.navigation-submenu')?.id);
   });
 
   it('render mobile menu toggle button', async () => {
@@ -111,9 +119,9 @@ describe('Navigation Component should', () => {
     expect(getNavigationDiv()).not.toHaveClass('menu-open');
   });
 
-  it('toggle open state when submenu toggle is clicked', async () => {
+  it('toggle open state when a top-level item with a submenu is clicked', async () => {
     await renderNavigation(mockNavigationProps);
-    const toggle = screen.getByRole('button', { name: 'Expand About' });
+    const toggle = screen.getByRole('button', { name: /About/ });
     const aboutLi = toggle.closest('li');
 
     expect(aboutLi).not.toHaveClass('open');
@@ -122,6 +130,29 @@ describe('Navigation Component should', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     fireEvent.click(toggle);
     expect(aboutLi).not.toHaveClass('open');
+  });
+
+  it('close an open submenu on Escape and on a click outside', async () => {
+    await renderNavigation(mockNavigationProps);
+    const toggle = screen.getByRole('button', { name: /About/ });
+    const aboutLi = toggle.closest('li');
+
+    fireEvent.click(toggle);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(aboutLi).not.toHaveClass('open');
+
+    fireEvent.click(toggle);
+    fireEvent.pointerDown(document.body);
+    expect(aboutLi).not.toHaveClass('open');
+  });
+
+  it('close the submenu when one of its links is followed', async () => {
+    await renderNavigation(mockNavigationProps);
+    const toggle = screen.getByRole('button', { name: /About/ });
+
+    fireEvent.click(toggle);
+    fireEvent.click(screen.getByRole('link', { name: /Team/ }));
+    expect(toggle.closest('li')).not.toHaveClass('open');
   });
 
   it('use NavigationTitle when available', async () => {
@@ -175,13 +206,13 @@ describe('Navigation Component Accessibility should', () => {
   it('have accessible links for all navigation items', async () => {
     await renderNavigation(mockNavigationProps);
     expect(screen.getByRole('link', { name: /Home/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /About/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Contact Us/i })).toBeInTheDocument();
   });
 
   it('provide keyboard accessible navigation', async () => {
     await renderNavigation(mockNavigationProps);
     // Submenus are expanded via real buttons, so they are focusable and announce their state
-    expect(screen.getByRole('button', { name: 'Expand About' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: /About/ })).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('maintain proper link structure for screen readers', async () => {

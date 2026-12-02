@@ -26,6 +26,11 @@
     @apply flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-inherit;
   }
 
+  /* Top-level item with a submenu: a button (title + chevron) instead of a link */
+  .navigation-section {
+    @apply flex cursor-pointer items-center border-0 bg-transparent p-0 text-left text-inherit;
+  }
+
   .navigation-chevron {
     @apply transition-transform duration-200;
   }
@@ -75,12 +80,16 @@
       }
 
       &:not(.btn-primary) {
-        > .navigation-title > a {
+        > .navigation-title > :is(a, .navigation-section) {
           @apply block py-[24px] text-[14px] leading-none font-bold whitespace-nowrap text-white uppercase transition-colors;
         }
 
+        > .navigation-title > .navigation-section {
+          @apply flex gap-x-[12px];
+        }
+
         &:hover > .navigation-title,
-        &:hover > .navigation-title > a {
+        &:hover > .navigation-title > :is(a, .navigation-section) {
           @apply text-(color:--nav-red);
         }
       }
@@ -148,12 +157,17 @@
       }
 
       &:not(.btn-primary) {
-        > .navigation-title > a {
+        > .navigation-title > :is(a, .navigation-section) {
           @apply block flex-1 py-[30px] text-[18px] leading-none font-bold text-white;
         }
 
+        /* Title on the left, chevron on the right, the whole row tappable */
+        > .navigation-title > .navigation-section {
+          @apply flex justify-between;
+        }
+
         &.current > .navigation-title,
-        &.current > .navigation-title > a {
+        &.current > .navigation-title > :is(a, .navigation-section) {
           @apply text-(color:--nav-red);
         }
       }

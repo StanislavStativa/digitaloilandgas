@@ -6,7 +6,8 @@
 .article-contents {
   --article-color: #2f2828;
   --article-muted: #756b6b;
-  --article-meta: #9c9292;
+  /* Author, date, reading time: 5.2:1 on white (WCAG AA needs 4.5:1; the old #9c9292 gave 3.0:1) */
+  --article-meta: #756b6b;
   --article-border: #c7c1c1;
   --article-accent: #ff2b1e;
 }

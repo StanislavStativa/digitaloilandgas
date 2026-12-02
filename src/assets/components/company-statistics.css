@@ -39,4 +39,8 @@
   .count-up__placeholder {
     @apply invisible;
   }
+
+  .count-up .count-up__sr {
+    @apply sr-only;
+  }
 }

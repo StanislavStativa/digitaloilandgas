@@ -42,7 +42,7 @@ const AccordionRendering: FC<AccordionProps & { variant: AccordionVariant }> = (
   if (!entries.length && !isEditing) return null;
 
   return (
-    <div id={typeof id === 'string' ? id : undefined} className={cn('component accordion-component', `accordion-component--${variant}`, styles)}>
+    <div id={typeof id === 'string' ? id : undefined} className={cn('component accordion-component dfdf', `accordion-component--${variant}`, styles)}>
       <div className="component-content">
         {entries.length ? (
           <AccordionList entries={entries} variant={variant} allowMultipleOpen={allowMultipleOpen} isEditing={isEditing} />
